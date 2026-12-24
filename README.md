@@ -24,7 +24,8 @@
 ### Option 1: Homebrew (Recommended)
 ```bash
 brew tap amboorg/tap
-brew install --cask --no-quarantine seek
+brew install --cask seek
+xattr -cr /Applications/Seek.app
 ```
 
 ### Option 2: Manual DMG
