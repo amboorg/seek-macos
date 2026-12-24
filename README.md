@@ -4,7 +4,7 @@
 
 ![macOS 12.0+ Monterey](https://img.shields.io/badge/macOS-12.0%2B%20Monterey-272727?style=flat-square)
 ![Universal Binary](https://img.shields.io/badge/arch-arm64%20%2B%20x86__64-E0FF2E?style=flat-square&labelColor=272727)
-![DMG Size](https://img.shields.io/badge/DMG-6.1%20MB-272727?style=flat-square)
+![ZIP Size](https://img.shields.io/badge/ZIP-6.2%20MB-272727?style=flat-square)
 ![App Size](https://img.shields.io/badge/Seek.app-13%20MB-272727?style=flat-square)
 ![Pure Swift 6](https://img.shields.io/badge/built%20with-Swift%206%20%2B%20SwiftUI-F79662?style=flat-square&labelColor=272727)
 
@@ -28,8 +28,8 @@ brew install --cask seek
 xattr -cr /Applications/Seek.app
 ```
 
-### Option 2: Manual DMG
-1. Download **`Seek-1.1.8-universal.dmg`** (**6.1 MB**, **13 MB** installed) from [GitHub Releases](https://github.com/amboorg/seek-macos/releases/latest).
+### Option 2: Manual ZIP
+1. Download and unzip **`Seek-1.1.9-universal.zip`** (**6.2 MB**, **13 MB** installed) from [GitHub Releases](https://github.com/amboorg/seek-macos/releases/latest).
 2. Drag **Seek.app** into **`/Applications`**.
 3. Remove the macOS quarantine attribute (required until Apple Notarization is funded):
 ```bash
@@ -38,7 +38,7 @@ xattr -cr /Applications/Seek.app
 
 ## Specs
 - **Compatibility:** Universal Binary (**Apple Silicon `arm64` + Intel `x86_64`**) · **macOS 12.0+ Monterey**
-- **Footprint:** **6.1 MB** DMG (`6,433,882` bytes) · **13 MB** installed `.app` (native Swift 6, SwiftUI, AppKit, AVFoundation, Accelerate — zero Electron, zero GTK, zero Rosetta)
+- **Footprint:** **6.2 MB** ZIP (`6,512,626` bytes) · **13 MB** installed `.app` (native Swift 6, SwiftUI, AppKit, AVFoundation, Accelerate — zero Electron, zero GTK, zero Rosetta)
 - **Optional:** `ffmpeg` only for exotic codecs (`APE`, `WavPack`, `OGG`, `Opus`).
 
 ## Highlights
