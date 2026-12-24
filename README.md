@@ -29,7 +29,7 @@ xattr -cr /Applications/Seek.app
 ```
 
 ### Option 2: Manual DMG
-1. Download **`Seek-1.1.7-universal.dmg`** (**6.1 MB**, **13 MB** installed) from [GitHub Releases](https://github.com/amboorg/seek-macos/releases/latest).
+1. Download **`Seek-1.1.8-universal.dmg`** (**6.1 MB**, **13 MB** installed) from [GitHub Releases](https://github.com/amboorg/seek-macos/releases/latest).
 2. Drag **Seek.app** into **`/Applications`**.
 3. Remove the macOS quarantine attribute (required until Apple Notarization is funded):
 ```bash
@@ -38,7 +38,7 @@ xattr -cr /Applications/Seek.app
 
 ## Specs
 - **Compatibility:** Universal Binary (**Apple Silicon `arm64` + Intel `x86_64`**) · **macOS 12.0+ Monterey**
-- **Footprint:** **6.1 MB** DMG (`6,433,440` bytes) · **13 MB** installed `.app` (native Swift 6, SwiftUI, AppKit, AVFoundation, Accelerate — zero Electron, zero GTK, zero Rosetta)
+- **Footprint:** **6.1 MB** DMG (`6,433,882` bytes) · **13 MB** installed `.app` (native Swift 6, SwiftUI, AppKit, AVFoundation, Accelerate — zero Electron, zero GTK, zero Rosetta)
 - **Optional:** `ffmpeg` only for exotic codecs (`APE`, `WavPack`, `OGG`, `Opus`).
 
 ## Highlights
