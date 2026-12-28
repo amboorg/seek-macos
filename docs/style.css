@@ -31,7 +31,7 @@
   --shadow-window: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
   --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.28);
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Hiragino Sans", "PingFang SC", "Apple SD Gothic Neo", "Thonburi", "Helvetica Neue", system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --max-width: 1120px;
@@ -159,34 +159,124 @@ button {
   color: var(--ink);
 }
 
-.lang-switch {
+.lang-picker {
+  position: relative;
+}
+
+.lang-toggle {
   display: inline-flex;
   align-items: center;
-  padding: 3px;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border);
-}
-
-.lang-btn {
-  border: 0;
-  background: transparent;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--ink-secondary);
-  transition: background 0.16s ease, color 0.16s ease;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
-.lang-btn:hover {
+.lang-toggle:hover,
+.lang-toggle[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--border-accent);
+}
+
+.lang-toggle svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.lang-chevron {
+  width: 12px !important;
+  height: 12px !important;
+  color: var(--ink-secondary) !important;
+  transition: transform 0.16s ease;
+}
+
+.lang-toggle[aria-expanded="true"] .lang-chevron {
+  transform: rotate(180deg);
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 310px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(18, 20, 24, 0.96);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top right;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  z-index: 60;
+}
+
+.lang-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  text-align: left;
+  transition: background 0.13s ease, color 0.13s ease;
+}
+
+.lang-option:hover {
+  background: rgba(255, 255, 255, 0.07);
   color: var(--ink);
 }
 
-.lang-btn[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-ink);
+.lang-option.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.lang-option-code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+}
+
+html:lang(ja) .hero h1,
+html:lang(zh) .hero h1,
+html:lang(ko) .hero h1,
+html:lang(th) .hero h1 {
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+html:lang(th) body {
+  line-height: 1.65;
 }
 
 /* ---------- Hero ---------- */
@@ -1014,6 +1104,10 @@ kbd {
 
   .cmd-box code {
     font-size: 12.5px;
+  }
+
+  .lang-menu {
+    width: min(300px, calc(100vw - 32px));
   }
 }
 

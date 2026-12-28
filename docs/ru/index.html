@@ -10,6 +10,16 @@
   <link rel="canonical" href="https://amboorg.github.io/seek-macos/ru/">
   <link rel="alternate" hreflang="en" href="https://amboorg.github.io/seek-macos/en/">
   <link rel="alternate" hreflang="ru" href="https://amboorg.github.io/seek-macos/ru/">
+  <link rel="alternate" hreflang="de" href="https://amboorg.github.io/seek-macos/de/">
+  <link rel="alternate" hreflang="fr" href="https://amboorg.github.io/seek-macos/fr/">
+  <link rel="alternate" hreflang="es" href="https://amboorg.github.io/seek-macos/es/">
+  <link rel="alternate" hreflang="it" href="https://amboorg.github.io/seek-macos/it/">
+  <link rel="alternate" hreflang="pt" href="https://amboorg.github.io/seek-macos/pt/">
+  <link rel="alternate" hreflang="pl" href="https://amboorg.github.io/seek-macos/pl/">
+  <link rel="alternate" hreflang="ja" href="https://amboorg.github.io/seek-macos/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://amboorg.github.io/seek-macos/zh/">
+  <link rel="alternate" hreflang="ko" href="https://amboorg.github.io/seek-macos/ko/">
+  <link rel="alternate" hreflang="th" href="https://amboorg.github.io/seek-macos/th/">
   <link rel="alternate" hreflang="x-default" href="https://amboorg.github.io/seek-macos/">
 
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
@@ -18,18 +28,17 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Seek for macOS">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:url" content="https://amboorg.github.io/seek-macos/ru/">
   <meta property="og:title" content="Seek — Нативный Soulseek-клиент для macOS">
-  <meta property="og:description" content="Swift 6 и SwiftUI, встроенная vDSP-спектрограмма, Hover Freeze, экспорт AIFF под Pioneer CDJ, без Qt/Electron и без телеметрии.">
+  <meta property="og:description" content="Нативный Soulseek-клиент на Swift 6 и SwiftUI для macOS: встроенная vDSP-спектрограмма, Hover Freeze, экспорт AIFF под CDJ и никакой телеметрии.">
   <meta property="og:image" content="https://amboorg.github.io/seek-macos/assets/og-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Интерфейс Seek для macOS">
+  <meta property="og:image:alt" content="Seek — Нативный Soulseek-клиент для macOS">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Seek — Нативный Soulseek-клиент для macOS">
-  <meta name="twitter:description" content="Нативный Soulseek-клиент на Swift 6 и SwiftUI (~6.1 MB Universal): встроенная vDSP-спектрограмма, Hover Freeze, CDJ AIFF, без телеметрии.">
+  <meta name="twitter:description" content="Нативный Soulseek-клиент на Swift 6 и SwiftUI для macOS: встроенная vDSP-спектрограмма, Hover Freeze, экспорт AIFF под CDJ и никакой телеметрии.">
   <meta name="twitter:image" content="https://amboorg.github.io/seek-macos/assets/og-preview.jpg">
 
   <link rel="stylesheet" href="../style.css">
@@ -38,21 +47,43 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Seek — на главную">
-        <img class="brand-icon" src="../assets/seek-icon.png" alt="Иконка Seek" width="30" height="30">
+      <a class="brand" href="#top" aria-label="Seek">
+        <img class="brand-icon" src="../assets/seek-icon.png" alt="Seek app icon" width="30" height="30">
         <span>Seek</span>
       </a>
 
       <div class="header-right">
-        <nav class="nav-links" aria-label="Основная навигация">
+        <nav class="nav-links" aria-label="Primary">
           <a href="#features" data-i18n="navFeatures">Возможности</a>
           <a href="#install" data-i18n="navInstall">Установка</a>
           <a class="nav-hide-mobile" href="https://github.com/amboorg/seek-macos" target="_blank" rel="noopener noreferrer" data-i18n="navGithub">GitHub</a>
         </nav>
 
-        <div class="lang-switch" role="group" aria-label="Язык">
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+        <div id="lang-picker" class="lang-picker">
+          <button type="button" id="lang-toggle" class="lang-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+            </svg>
+            <span id="lang-current">RU</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+          <div id="lang-menu" class="lang-menu" role="menu" aria-label="Select language">
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="en" aria-checked="false"><span>English</span><span class="lang-option-code">EN</span></button>
+            <button type="button" class="lang-option active" role="menuitemradio" data-lang="ru" aria-checked="true"><span>Русский</span><span class="lang-option-code">RU</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="de" aria-checked="false"><span>Deutsch</span><span class="lang-option-code">DE</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="fr" aria-checked="false"><span>Français</span><span class="lang-option-code">FR</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="es" aria-checked="false"><span>Español</span><span class="lang-option-code">ES</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="it" aria-checked="false"><span>Italiano</span><span class="lang-option-code">IT</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="pt" aria-checked="false"><span>Português</span><span class="lang-option-code">PT</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="pl" aria-checked="false"><span>Polski</span><span class="lang-option-code">PL</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="ja" aria-checked="false"><span>日本語</span><span class="lang-option-code">JA</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="zh" aria-checked="false"><span>简体中文</span><span class="lang-option-code">中文</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="ko" aria-checked="false"><span>한국어</span><span class="lang-option-code">KO</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="th" aria-checked="false"><span>ไทย</span><span class="lang-option-code">TH</span></button>
+          </div>
         </div>
       </div>
     </div>
@@ -109,9 +140,9 @@
       </div>
     </section>
 
-    <section class="showcase" aria-label="Скриншоты интерфейса">
+    <section class="showcase" aria-label="Screenshots">
       <div class="container">
-        <div class="showcase-tabs" role="tablist" aria-label="Экраны Seek">
+        <div class="showcase-tabs" role="tablist" aria-label="Seek views">
           <button type="button" class="showcase-tab" role="tab" aria-selected="true" data-i18n="tabSearch">Поиск и Hover Freeze</button>
           <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-i18n="tabSpectrogram">vDSP-спектрограмма</button>
           <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-i18n="tabThemes">Темы и Club Booth</button>
@@ -126,8 +157,8 @@
             <button type="button" id="showcase-expand" class="expand-btn" data-i18n="expand">Увеличить</button>
           </div>
 
-          <div id="showcase-stage" class="showcase-stage" role="button" tabindex="0" aria-label="Открыть скриншот в полном размере">
-            <img id="showcase-img" src="../assets/main-dark.webp" alt="Поиск и Hover Freeze в Seek" width="1800" height="1164">
+          <div id="showcase-stage" class="showcase-stage" role="button" tabindex="0" aria-label="Увеличить">
+            <img id="showcase-img" src="../assets/main-dark.webp" alt="Поиск и Hover Freeze" width="1800" height="1164">
           </div>
 
           <div class="showcase-caption-bar">
@@ -196,7 +227,7 @@
             <p data-i18n="f3Desc">
               Список результатов автоматически замирает под курсором, чтобы строки не прыгали при клике, плюс полная поддержка нативных шорткатов macOS.
             </p>
-            <div class="bento-meta" aria-label="Клавиатурные шорткаты">
+            <div class="bento-meta" aria-label="Keyboard shortcuts">
               <kbd>⌘T</kbd><kbd>⌘W</kbd><kbd>⌘F</kbd><kbd>⌘L</kbd><kbd>⌘1–9</kbd><kbd>⌘⇧R</kbd>
             </div>
           </article>
@@ -341,7 +372,7 @@
         <span data-i18n="footerNote">Нативный Soulseek-клиент для macOS 12+</span>
       </div>
 
-      <nav class="footer-links" aria-label="Ссылки в подвале">
+      <nav class="footer-links" aria-label="Footer">
         <a href="https://github.com/amboorg/seek-macos" target="_blank" rel="noopener noreferrer">seek-macos</a>
         <a href="https://github.com/amboorg/seek-macos/releases" target="_blank" rel="noopener noreferrer">Releases</a>
         <a href="https://github.com/amboorg/seek-macos/issues" target="_blank" rel="noopener noreferrer">Issues</a>
@@ -350,7 +381,7 @@
     </div>
   </footer>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Просмотр скриншота">
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Screenshot preview">
     <div class="lightbox-dialog">
       <img id="lightbox-img" class="lightbox-img" src="../assets/main-dark.webp" alt="">
       <div class="lightbox-bar">

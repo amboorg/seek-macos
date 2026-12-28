@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seek — macOS용 네이티브 Soulseek 클라이언트</title>
+  <meta name="description" content="Swift 6와 SwiftUI로 제작된 macOS 네이티브 Soulseek 클라이언트. 내장 vDSP 스펙트로그램, Hover Freeze, CDJ 안전 AIFF 변환, 텔레메트리 제로.">
+  <meta name="theme-color" content="#0B0C0F">
+
+  <link rel="canonical" href="https://amboorg.github.io/seek-macos/ko/">
+  <link rel="alternate" hreflang="en" href="https://amboorg.github.io/seek-macos/en/">
+  <link rel="alternate" hreflang="ru" href="https://amboorg.github.io/seek-macos/ru/">
+  <link rel="alternate" hreflang="de" href="https://amboorg.github.io/seek-macos/de/">
+  <link rel="alternate" hreflang="fr" href="https://amboorg.github.io/seek-macos/fr/">
+  <link rel="alternate" hreflang="es" href="https://amboorg.github.io/seek-macos/es/">
+  <link rel="alternate" hreflang="it" href="https://amboorg.github.io/seek-macos/it/">
+  <link rel="alternate" hreflang="pt" href="https://amboorg.github.io/seek-macos/pt/">
+  <link rel="alternate" hreflang="pl" href="https://amboorg.github.io/seek-macos/pl/">
+  <link rel="alternate" hreflang="ja" href="https://amboorg.github.io/seek-macos/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://amboorg.github.io/seek-macos/zh/">
+  <link rel="alternate" hreflang="ko" href="https://amboorg.github.io/seek-macos/ko/">
+  <link rel="alternate" hreflang="th" href="https://amboorg.github.io/seek-macos/th/">
+  <link rel="alternate" hreflang="x-default" href="https://amboorg.github.io/seek-macos/">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="256x256" href="../assets/seek-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Seek for macOS">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://amboorg.github.io/seek-macos/ko/">
+  <meta property="og:title" content="Seek — macOS용 네이티브 Soulseek 클라이언트">
+  <meta property="og:description" content="Swift 6와 SwiftUI로 제작된 macOS 네이티브 Soulseek 클라이언트. 내장 vDSP 스펙트로그램, Hover Freeze, CDJ 안전 AIFF 변환, 텔레메트리 제로.">
+  <meta property="og:image" content="https://amboorg.github.io/seek-macos/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Seek — macOS용 네이티브 Soulseek 클라이언트">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Seek — macOS용 네이티브 Soulseek 클라이언트">
+  <meta name="twitter:description" content="Swift 6와 SwiftUI로 제작된 macOS 네이티브 Soulseek 클라이언트. 내장 vDSP 스펙트로그램, Hover Freeze, CDJ 안전 AIFF 변환, 텔레메트리 제로.">
+  <meta name="twitter:image" content="https://amboorg.github.io/seek-macos/assets/og-preview.jpg">
+
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-default-lang="ko" data-assets="../assets">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Seek">
+        <img class="brand-icon" src="../assets/seek-icon.png" alt="Seek app icon" width="30" height="30">
+        <span>Seek</span>
+      </a>
+
+      <div class="header-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features" data-i18n="navFeatures">기능</a>
+          <a href="#install" data-i18n="navInstall">설치</a>
+          <a class="nav-hide-mobile" href="https://github.com/amboorg/seek-macos" target="_blank" rel="noopener noreferrer" data-i18n="navGithub">GitHub</a>
+        </nav>
+
+        <div id="lang-picker" class="lang-picker">
+          <button type="button" id="lang-toggle" class="lang-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+            </svg>
+            <span id="lang-current">KO</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+          <div id="lang-menu" class="lang-menu" role="menu" aria-label="Select language">
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="en" aria-checked="false"><span>English</span><span class="lang-option-code">EN</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="ru" aria-checked="false"><span>Русский</span><span class="lang-option-code">RU</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="de" aria-checked="false"><span>Deutsch</span><span class="lang-option-code">DE</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="fr" aria-checked="false"><span>Français</span><span class="lang-option-code">FR</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="es" aria-checked="false"><span>Español</span><span class="lang-option-code">ES</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="it" aria-checked="false"><span>Italiano</span><span class="lang-option-code">IT</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="pt" aria-checked="false"><span>Português</span><span class="lang-option-code">PT</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="pl" aria-checked="false"><span>Polski</span><span class="lang-option-code">PL</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="ja" aria-checked="false"><span>日本語</span><span class="lang-option-code">JA</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="zh" aria-checked="false"><span>简体中文</span><span class="lang-option-code">中文</span></button>
+            <button type="button" class="lang-option active" role="menuitemradio" data-lang="ko" aria-checked="true"><span>한국어</span><span class="lang-option-code">KO</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="th" aria-checked="false"><span>ไทย</span><span class="lang-option-code">TH</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <a class="version-pill" href="https://github.com/amboorg/seek-macos/releases/latest" target="_blank" rel="noopener noreferrer">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="version-badge-text">v1.1.11 · 6.1 MB Universal · macOS 12+</span>
+        </a>
+
+        <h1 data-i18n="heroTitle">macOS용 네이티브 Soulseek 클라이언트.</h1>
+
+        <p class="hero-sub" data-i18n="heroSubtitle">
+          Swift 6와 SwiftUI로 제작되었으며 vDSP 스펙트로그램 분석기와 CDJ 안전 AIFF 내보내기를 내장했습니다. Qt·Electron 없음, 텔레메트리 제로.
+        </p>
+
+        <div class="hero-actions">
+          <a id="hero-download-btn" class="btn btn-primary" href="https://github.com/amboorg/seek-macos/releases/latest">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/>
+              <path d="M4 19h16"/>
+            </svg>
+            <span data-i18n="downloadCta">macOS용 다운로드</span>
+          </a>
+
+          <a class="btn btn-secondary" href="https://github.com/amboorg/seek-macos" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/>
+            </svg>
+            <span data-i18n="githubCta">GitHub</span>
+          </a>
+        </div>
+
+        <div class="hero-brew" aria-label="Homebrew로 설치">
+          <div class="hero-brew-head">
+            <span class="hero-brew-label" data-i18n="brewLabel">Homebrew로 설치</span>
+            <span class="hero-brew-tag" data-i18n="brewTag">Universal · macOS 12+</span>
+          </div>
+
+          <div class="cmd-box">
+            <code><span class="cmd-prefix">$</span>brew install --cask amboorg/tap/seek</code>
+            <button type="button" class="copy-btn" data-copy="brew install --cask amboorg/tap/seek" data-i18n="copy">복사</button>
+          </div>
+
+          <p class="quarantine-hint">
+            <span data-i18n="quarantineLabel">첫 실행 시 (ad-hoc 서명):</span>
+            <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code>
+            <button type="button" class="inline-copy" data-copy="xattr -dr com.apple.quarantine /Applications/Seek.app" data-i18n="copy">복사</button>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase" aria-label="Screenshots">
+      <div class="container">
+        <div class="showcase-tabs" role="tablist" aria-label="Seek views">
+          <button type="button" class="showcase-tab" role="tab" aria-selected="true" data-i18n="tabSearch">검색 및 Hover Freeze</button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-i18n="tabSpectrogram">vDSP 스펙트로그램</button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-i18n="tabThemes">테마 및 Club Booth</button>
+        </div>
+
+        <div class="showcase-frame">
+          <div class="window-bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span id="showcase-window-title" class="window-title">Seek — Search &amp; Hover Freeze</span>
+            <button type="button" id="showcase-expand" class="expand-btn" data-i18n="expand">확대</button>
+          </div>
+
+          <div id="showcase-stage" class="showcase-stage" role="button" tabindex="0" aria-label="확대">
+            <img id="showcase-img" src="../assets/main-dark.webp" alt="검색 및 Hover Freeze" width="1800" height="1164">
+          </div>
+
+          <div class="showcase-caption-bar">
+            <span id="showcase-caption" data-i18n="capSearch">
+              멀티 탭 검색, 커서 아래 목록을 멈추는 Hover Freeze, 무손실 우선 정렬 및 접이식 전송 관리.
+            </span>
+            <span class="showcase-zoom-hint" data-i18n="zoomHint">클릭하여 크게 보기</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="featuresEyebrow">macOS 네이티브 설계</span>
+          <h2 data-i18n="featuresTitle">빠르고 간결하며, 오디오 라이브러리에 최적화되었습니다.</h2>
+          <p data-i18n="featuresLead">
+            모든 핵심 기능이 Apple 기본 프레임워크에서 네이티브로 동작합니다 — 무거운 웹뷰나 외부 런타임 의존성이 없습니다.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-card-top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="3"/>
+                  <path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+                </svg>
+              </div>
+              <span class="bento-pill" data-i18n="f1Pill">~6.1 MB Universal</span>
+            </div>
+            <h3 data-i18n="f1Title">네이티브 Swift 6 / SwiftUI</h3>
+            <p data-i18n="f1Desc">
+              Apple Silicon과 Intel을 모두 지원하는 초경량 Universal Binary (macOS 12+ Monterey). 순수 SwiftUI, AppKit, AVFoundation, Accelerate 기반으로 Rosetta나 Electron이 필요 없습니다.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-card-top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12h2l2-7 3 14 3-10 2 5 2-2h4"/>
+                </svg>
+              </div>
+              <span class="bento-pill" data-i18n="f2Pill">Accelerate FFT</span>
+            </div>
+            <h3 data-i18n="f2Title">내장 vDSP 스펙트로그램</h3>
+            <p data-i18n="f2Desc">
+              클라이언트 안에서 FLAC·AIFF 음질을 즉시 검증하세요. DR14, True Peak dBTP 측정과 업컨버트 감지는 물론 원클릭으로 깨끗한 원본을 다시 검색할 수 있습니다.
+            </p>
+            <div class="spectrum-bar" aria-hidden="true"></div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-card-top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4l7.2 16.2 2.4-6.1 6.1-2.4L4 4z"/>
+                </svg>
+              </div>
+              <span class="bento-pill" data-i18n="f3Pill">오클릭 방지</span>
+            </div>
+            <h3 data-i18n="f3Title">Hover Freeze 및 단축키</h3>
+            <p data-i18n="f3Desc">
+              검색 결과 위에 커서를 올리면 목록 업데이트가 자동으로 멈춰 클릭 직전에 행이 밀리지 않으며, 네이티브 macOS 키보드 단축키를 지원합니다.
+            </p>
+            <div class="bento-meta" aria-label="Keyboard shortcuts">
+              <kbd>⌘T</kbd><kbd>⌘W</kbd><kbd>⌘F</kbd><kbd>⌘L</kbd><kbd>⌘1–9</kbd><kbd>⌘⇧R</kbd>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-card-top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                  <path d="M12 3v3M12 18v3"/>
+                </svg>
+              </div>
+              <span class="bento-pill" data-i18n="f4Pill">Pioneer CDJ / rekordbox</span>
+            </div>
+            <h3 data-i18n="f4Title">CDJ 안전 AIFF 내보내기</h3>
+            <p data-i18n="f4Desc">
+              FLAC, WAV, ALAC, M4A를 순수 Swift로 클럽용 AIFF로 변환: 44.1/48 kHz, 16/24-bit PCM, 베이스라인 JPEG 커버 아트, ID3v2.3 태그, FAT32 안전 파일명 지원.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-card-top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="6" width="18" height="12" rx="2.5"/>
+                  <path d="M7 14h2M13 14h4"/>
+                </svg>
+              </div>
+              <span class="bento-pill" data-i18n="f5Pill">외장 드라이브 보호</span>
+            </div>
+            <h3 data-i18n="f5Title">External Drive Guard</h3>
+            <p data-i18n="f5Desc">
+              외장 SSD/HDD 연결 해제를 감지해 캐시된 ShareIndex를 동결하므로, 일시적으로 공유 파일 0개로 표시되어 자동 차단되는 일을 막아줍니다.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-card-top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/>
+                  <path d="M9.5 12.2l1.8 1.8 3.6-3.8"/>
+                </svg>
+              </div>
+              <span class="bento-pill" data-i18n="f6Pill">완전 로컬 실행</span>
+            </div>
+            <h3 data-i18n="f6Title">제로 텔레메트리</h3>
+            <p data-i18n="f6Desc">
+              분석 도구, 트래커, 외부 서버가 전혀 없습니다. 모든 트래픽은 Soulseek 피어와 선택적 Sparkle 업데이트용 GitHub Releases로만 연결되며 Little Snitch나 LuLu로 확인할 수 있습니다.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="installEyebrow">빠른 설치</span>
+          <h2 data-i18n="installTitle">30초 만에 바로 시작하세요.</h2>
+          <p data-i18n="installLead">
+            Homebrew로 설치하거나 GitHub Releases에서 Universal ZIP을 직접 다운로드할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <article class="install-card featured">
+            <div class="install-card-head">
+              <h3 data-i18n="brewCardTitle">Homebrew</h3>
+              <span class="badge-rec" data-i18n="recommended">추천</span>
+            </div>
+
+            <p class="install-sublabel" data-i18n="brewStep1">공식 tap에서 cask 설치:</p>
+            <div class="cmd-box">
+              <code><span class="cmd-prefix">$</span>brew install --cask amboorg/tap/seek</code>
+              <button type="button" class="copy-btn" data-copy="brew install --cask amboorg/tap/seek" data-i18n="copy">복사</button>
+            </div>
+
+            <p class="install-sublabel" data-i18n="brewStep2">첫 실행 전 macOS 격리 속성 해제:</p>
+            <div class="cmd-box">
+              <code><span class="cmd-prefix">$</span>xattr -dr com.apple.quarantine /Applications/Seek.app</code>
+              <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Seek.app" data-i18n="copy">복사</button>
+            </div>
+
+            <p class="install-sublabel" data-i18n="brewStep3">언제든 최신 버전으로 업데이트:</p>
+            <div class="cmd-box">
+              <code><span class="cmd-prefix">$</span>brew update &amp;&amp; brew upgrade --cask seek</code>
+              <button type="button" class="copy-btn" data-copy="brew update && brew upgrade --cask seek" data-i18n="copy">복사</button>
+            </div>
+          </article>
+
+          <article class="install-card">
+            <div class="install-card-head">
+              <h3 data-i18n="zipCardTitle">수동 ZIP 설치</h3>
+              <span class="bento-pill" data-i18n="zipCardBadge">직접 다운로드</span>
+            </div>
+
+            <ol class="install-steps">
+              <li>
+                <span data-i18n="zipStep1Prefix">GitHub Releases에서 </span>
+                <a id="manual-zip-link" href="https://github.com/amboorg/seek-macos/releases/latest">Seek-1.1.11-universal.zip</a>
+                <span data-i18n="zipStep1Suffix"> 파일을 다운로드해 압축을 풉니다.</span>
+              </li>
+              <li data-i18n="zipStep2">Seek.app을 /Applications 폴더로 드래그하세요.</li>
+              <li data-i18n="zipStep3">격리 속성을 한 번만 해제하세요:</li>
+            </ol>
+
+            <div class="cmd-box">
+              <code><span class="cmd-prefix">$</span>xattr -dr com.apple.quarantine /Applications/Seek.app</code>
+              <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Seek.app" data-i18n="copy">복사</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="faq-card">
+          <h3 data-i18n="faqTitle">Gatekeeper 및 ad-hoc 서명 FAQ</h3>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h4 data-i18n="faqQ1">처음 실행할 때 macOS 경고가 표시되는 이유는 무엇인가요?</h4>
+              <p data-i18n="faqA1">
+                퍼블릭 베타 기간 동안 Apple Developer ID(연 $99) 마련 전까지 ad-hoc 서명으로 배포됩니다. Apple 공증이 적용되기 전까지 인터넷에서 받은 앱에 Gatekeeper 경고가 표시됩니다.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4 data-i18n="faqQ2">xattr 명령어는 어떤 역할을 하나요?</h4>
+              <p data-i18n-html="faqA2">
+                <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> 명령은 Seek.app의 다운로드 격리 플래그만 제거합니다. Homebrew 5.0+에서 <code>--no-quarantine</code> 옵션이 사라져 최초 1회 실행이 필요합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>amboorg</strong>
+        <span aria-hidden="true">·</span>
+        <span data-i18n="footerNote">macOS 12+용 네이티브 Soulseek 클라이언트</span>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/amboorg/seek-macos" target="_blank" rel="noopener noreferrer">seek-macos</a>
+        <a href="https://github.com/amboorg/seek-macos/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/amboorg/seek-macos/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/amboorg/homebrew-tap" target="_blank" rel="noopener noreferrer">homebrew-tap</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Screenshot preview">
+    <div class="lightbox-dialog">
+      <img id="lightbox-img" class="lightbox-img" src="../assets/main-dark.webp" alt="">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <div class="lightbox-controls">
+          <button type="button" id="lightbox-prev" class="lightbox-btn" data-i18n="prev">이전</button>
+          <button type="button" id="lightbox-next" class="lightbox-btn" data-i18n="next">다음</button>
+          <button type="button" id="lightbox-close" class="lightbox-btn" data-i18n="close">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>

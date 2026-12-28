@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seek — 原生 macOS Soulseek 客户端</title>
+  <meta name="description" content="基于 Swift 6 与 SwiftUI 构建的原生 macOS Soulseek 客户端，内置 vDSP 频谱图分析、Hover Freeze 悬停冻结、CDJ 安全 AIFF 导出，零遥测。">
+  <meta name="theme-color" content="#0B0C0F">
+
+  <link rel="canonical" href="https://amboorg.github.io/seek-macos/zh/">
+  <link rel="alternate" hreflang="en" href="https://amboorg.github.io/seek-macos/en/">
+  <link rel="alternate" hreflang="ru" href="https://amboorg.github.io/seek-macos/ru/">
+  <link rel="alternate" hreflang="de" href="https://amboorg.github.io/seek-macos/de/">
+  <link rel="alternate" hreflang="fr" href="https://amboorg.github.io/seek-macos/fr/">
+  <link rel="alternate" hreflang="es" href="https://amboorg.github.io/seek-macos/es/">
+  <link rel="alternate" hreflang="it" href="https://amboorg.github.io/seek-macos/it/">
+  <link rel="alternate" hreflang="pt" href="https://amboorg.github.io/seek-macos/pt/">
+  <link rel="alternate" hreflang="pl" href="https://amboorg.github.io/seek-macos/pl/">
+  <link rel="alternate" hreflang="ja" href="https://amboorg.github.io/seek-macos/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://amboorg.github.io/seek-macos/zh/">
+  <link rel="alternate" hreflang="ko" href="https://amboorg.github.io/seek-macos/ko/">
+  <link rel="alternate" hreflang="th" href="https://amboorg.github.io/seek-macos/th/">
+  <link rel="alternate" hreflang="x-default" href="https://amboorg.github.io/seek-macos/">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="256x256" href="../assets/seek-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Seek for macOS">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://amboorg.github.io/seek-macos/zh/">
+  <meta property="og:title" content="Seek — 原生 macOS Soulseek 客户端">
+  <meta property="og:description" content="基于 Swift 6 与 SwiftUI 构建的原生 macOS Soulseek 客户端，内置 vDSP 频谱图分析、Hover Freeze 悬停冻结、CDJ 安全 AIFF 导出，零遥测。">
+  <meta property="og:image" content="https://amboorg.github.io/seek-macos/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Seek — 原生 macOS Soulseek 客户端">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Seek — 原生 macOS Soulseek 客户端">
+  <meta name="twitter:description" content="基于 Swift 6 与 SwiftUI 构建的原生 macOS Soulseek 客户端，内置 vDSP 频谱图分析、Hover Freeze 悬停冻结、CDJ 安全 AIFF 导出，零遥测。">
+  <meta name="twitter:image" content="https://amboorg.github.io/seek-macos/assets/og-preview.jpg">
+
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body data-default-lang="zh" data-assets="../assets">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Seek">
+        <img class="brand-icon" src="../assets/seek-icon.png" alt="Seek app icon" width="30" height="30">
+        <span>Seek</span>
+      </a>
+
+      <div class="header-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features" data-i18n="navFeatures">功能特性</a>
+          <a href="#install" data-i18n="navInstall">安装</a>
+          <a class="nav-hide-mobile" href="https://github.com/amboorg/seek-macos" target="_blank" rel="noopener noreferrer" data-i18n="navGithub">GitHub</a>
+        </nav>
+
+        <div id="lang-picker" class="lang-picker">
+          <button type="button" id="lang-toggle" class="lang-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+            </svg>
+            <span id="lang-current">中文</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+          <div id="lang-menu" class="lang-menu" role="menu" aria-label="Select language">
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="en" aria-checked="false"><span>English</span><span class="lang-option-code">EN</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="ru" aria-checked="false"><span>Русский</span><span class="lang-option-code">RU</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="de" aria-checked="false"><span>Deutsch</span><span class="lang-option-code">DE</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="fr" aria-checked="false"><span>Français</span><span class="lang-option-code">FR</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="es" aria-checked="false"><span>Español</span><span class="lang-option-code">ES</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="it" aria-checked="false"><span>Italiano</span><span class="lang-option-code">IT</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="pt" aria-checked="false"><span>Português</span><span class="lang-option-code">PT</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="pl" aria-checked="false"><span>Polski</span><span class="lang-option-code">PL</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="ja" aria-checked="false"><span>日本語</span><span class="lang-option-code">JA</span></button>
+            <button type="button" class="lang-option active" role="menuitemradio" data-lang="zh" aria-checked="true"><span>简体中文</span><span class="lang-option-code">中文</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="ko" aria-checked="false"><span>한국어</span><span class="lang-option-code">KO</span></button>
+            <button type="button" class="lang-option" role="menuitemradio" data-lang="th" aria-checked="false"><span>ไทย</span><span class="lang-option-code">TH</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <a class="version-pill" href="https://github.com/amboorg/seek-macos/releases/latest" target="_blank" rel="noopener noreferrer">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="version-badge-text">v1.1.11 · 6.1 MB Universal · macOS 12+</span>
+        </a>
+
+        <h1 data-i18n="heroTitle">原生 macOS Soulseek 客户端。</h1>
+
+        <p class="hero-sub" data-i18n="heroSubtitle">
+          采用 Swift 6 与 SwiftUI 原生开发，内置 vDSP 频谱图检测与 CDJ 安全 AIFF 转换。无 Qt、无 Electron、零遥测。
+        </p>
+
+        <div class="hero-actions">
+          <a id="hero-download-btn" class="btn btn-primary" href="https://github.com/amboorg/seek-macos/releases/latest">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/>
+              <path d="M4 19h16"/>
+            </svg>
+            <span data-i18n="downloadCta">下载 macOS 版</span>
+          </a>
+
+          <a class="btn btn-secondary" href="https://github.com/amboorg/seek-macos" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/>
+            </svg>
+            <span data-i18n="githubCta">GitHub</span>
+          </a>
+        </div>
+
+        <div class="hero-brew" aria-label="通过 Homebrew 安装">
+          <div class="hero-brew-head">
+            <span class="hero-brew-label" data-i18n="brewLabel">通过 Homebrew 安装</span>
+            <span class="hero-brew-tag" data-i18n="brewTag">Universal · macOS 12+</span>
+          </div>
+
+          <div class="cmd-box">
+            <code><span class="cmd-prefix">$</span>brew install --cask amboorg/tap/seek</code>
+            <button type="button" class="copy-btn" data-copy="brew install --cask amboorg/tap/seek" data-i18n="copy">复制</button>
+          </div>
+
+          <p class="quarantine-hint">
+            <span data-i18n="quarantineLabel">首次启动（临时签名）：</span>
+            <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code>
+            <button type="button" class="inline-copy" data-copy="xattr -dr com.apple.quarantine /Applications/Seek.app" data-i18n="copy">复制</button>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase" aria-label="Screenshots">
+      <div class="container">
+        <div class="showcase-tabs" role="tablist" aria-label="Seek views">
+          <button type="button" class="showcase-tab" role="tab" aria-selected="true" data-i18n="tabSearch">搜索与 Hover Freeze</button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-i18n="tabSpectrogram">vDSP 频谱图</button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-i18n="tabThemes">主题与 Club Booth</button>
+        </div>
+
+        <div class="showcase-frame">
+          <div class="window-bar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span id="showcase-window-title" class="window-title">Seek — Search &amp; Hover Freeze</span>
+            <button type="button" id="showcase-expand" class="expand-btn" data-i18n="expand">放大</button>
+          </div>
+
+          <div id="showcase-stage" class="showcase-stage" role="button" tabindex="0" aria-label="放大">
+            <img id="showcase-img" src="../assets/main-dark.webp" alt="搜索与 Hover Freeze" width="1800" height="1164">
+          </div>
+
+          <div class="showcase-caption-bar">
+            <span id="showcase-caption" data-i18n="capSearch">
+              多标签页搜索、Hover Freeze（鼠标悬停时列表自动暂停刷新）、无损优先排序与可折叠传输列表。
+            </span>
+            <span class="showcase-zoom-hint" data-i18n="zoomHint">点击预览图查看大图</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="featuresEyebrow">专为 macOS 打造</span>
+          <h2 data-i18n="featuresTitle">轻快专注，为音频资料库而生。</h2>
+          <p data-i18n="featuresLead">
+            所有核心功能均原生运行于 Apple 系统框架，无臃肿 WebView，无外部运行时依赖。
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-card-top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="3"/>
+                  <path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+                </svg>
+              </div>
+              <span class="bento-pill" data-i18n="f1Pill">约 6.1 MB 通用版</span>
+            </div>
+            <h3 data-i18n="f1Title">原生 Swift 6 / SwiftUI</h3>
+            <p data-i18n="f1Desc">
+              紧凑的 Universal Binary，同时原生支持 Apple Silicon 与 Intel（macOS 12+ Monterey）。纯 SwiftUI、AppKit、AVFoundation 与 Accelerate，无需 Rosetta 或 Electron。
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-card-top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12h2l2-7 3 14 3-10 2 5 2-2h4"/>
+                </svg>
+              </div>
+              <span class="bento-pill" data-i18n="f2Pill">Accelerate FFT</span>
+            </div>
+            <h3 data-i18n="f2Title">内置 vDSP 频谱图</h3>
+            <p data-i18n="f2Desc">
+              在客户端内直接校验 FLAC 与 AIFF 音质完整性。即时识破有损转码与假无损，查看 DR14 / True Peak dBTP 并一键查找干净版本。
+            </p>
+            <div class="spectrum-bar" aria-hidden="true"></div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-card-top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4l7.2 16.2 2.4-6.1 6.1-2.4L4 4z"/>
+                </svg>
+              </div>
+              <span class="bento-pill" data-i18n="f3Pill">告别误点</span>
+            </div>
+            <h3 data-i18n="f3Title">Hover Freeze 与快捷键</h3>
+            <p data-i18n="f3Desc">
+              鼠标悬停在搜索列表上时自动冻结刷新，避免点击瞬间条目跳动，并完整支持 macOS 原生键盘快捷键。
+            </p>
+            <div class="bento-meta" aria-label="Keyboard shortcuts">
+              <kbd>⌘T</kbd><kbd>⌘W</kbd><kbd>⌘F</kbd><kbd>⌘L</kbd><kbd>⌘1–9</kbd><kbd>⌘⇧R</kbd>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-card-top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                  <path d="M12 3v3M12 18v3"/>
+                </svg>
+              </div>
+              <span class="bento-pill" data-i18n="f4Pill">Pioneer CDJ / rekordbox</span>
+            </div>
+            <h3 data-i18n="f4Title">CDJ 安全 AIFF 导出</h3>
+            <p data-i18n="f4Desc">
+              纯 Swift 将 FLAC、WAV、ALAC 与 M4A 转为可直接上机的 AIFF：44.1/48 kHz、16/24-bit PCM、基线 JPEG 封面、ID3v2.3 标签与 FAT32 安全文件名。
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-card-top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="6" width="18" height="12" rx="2.5"/>
+                  <path d="M7 14h2M13 14h4"/>
+                </svg>
+              </div>
+              <span class="bento-pill" data-i18n="f5Pill">外置硬盘保护</span>
+            </div>
+            <h3 data-i18n="f5Title">External Drive Guard</h3>
+            <p data-i18n="f5Desc">
+              监听外置 SSD/HDD 挂载与弹出事件，断开时自动冻结 ShareIndex 缓存，避免因临时显示 0 共享文件而被节点自动封禁。
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-card-top">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/>
+                  <path d="M9.5 12.2l1.8 1.8 3.6-3.8"/>
+                </svg>
+              </div>
+              <span class="bento-pill" data-i18n="f6Pill">纯本地运行</span>
+            </div>
+            <h3 data-i18n="f6Title">零遥测</h3>
+            <p data-i18n="f6Desc">
+              无统计分析、无追踪器、无第三方服务器。网络请求仅连接 Soulseek 节点与用于可选 Sparkle 更新的 GitHub Releases，可用 Little Snitch 或 LuLu 验证。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="installEyebrow">快速安装</span>
+          <h2 data-i18n="installTitle">30 秒完成安装并启动。</h2>
+          <p data-i18n="installLead">
+            通过 Homebrew 一键安装，或直接从 GitHub Releases 下载 Universal ZIP。
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <article class="install-card featured">
+            <div class="install-card-head">
+              <h3 data-i18n="brewCardTitle">Homebrew</h3>
+              <span class="badge-rec" data-i18n="recommended">推荐</span>
+            </div>
+
+            <p class="install-sublabel" data-i18n="brewStep1">从官方 tap 安装应用：</p>
+            <div class="cmd-box">
+              <code><span class="cmd-prefix">$</span>brew install --cask amboorg/tap/seek</code>
+              <button type="button" class="copy-btn" data-copy="brew install --cask amboorg/tap/seek" data-i18n="copy">复制</button>
+            </div>
+
+            <p class="install-sublabel" data-i18n="brewStep2">首次打开前移除 macOS 隔离属性：</p>
+            <div class="cmd-box">
+              <code><span class="cmd-prefix">$</span>xattr -dr com.apple.quarantine /Applications/Seek.app</code>
+              <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Seek.app" data-i18n="copy">复制</button>
+            </div>
+
+            <p class="install-sublabel" data-i18n="brewStep3">随时更新到最新版本：</p>
+            <div class="cmd-box">
+              <code><span class="cmd-prefix">$</span>brew update &amp;&amp; brew upgrade --cask seek</code>
+              <button type="button" class="copy-btn" data-copy="brew update && brew upgrade --cask seek" data-i18n="copy">复制</button>
+            </div>
+          </article>
+
+          <article class="install-card">
+            <div class="install-card-head">
+              <h3 data-i18n="zipCardTitle">手动下载 ZIP</h3>
+              <span class="bento-pill" data-i18n="zipCardBadge">直接下载</span>
+            </div>
+
+            <ol class="install-steps">
+              <li>
+                <span data-i18n="zipStep1Prefix">从 GitHub Releases 下载并解压 </span>
+                <a id="manual-zip-link" href="https://github.com/amboorg/seek-macos/releases/latest">Seek-1.1.11-universal.zip</a>
+                <span data-i18n="zipStep1Suffix">。</span>
+              </li>
+              <li data-i18n="zipStep2">将 Seek.app 拖入 /Applications 文件夹。</li>
+              <li data-i18n="zipStep3">首次运行前执行一次去隔离命令：</li>
+            </ol>
+
+            <div class="cmd-box">
+              <code><span class="cmd-prefix">$</span>xattr -dr com.apple.quarantine /Applications/Seek.app</code>
+              <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Seek.app" data-i18n="copy">复制</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="faq-card">
+          <h3 data-i18n="faqTitle">Gatekeeper 与临时签名常见问题</h3>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h4 data-i18n="faqQ1">为什么首次打开时 macOS 会弹出警告？</h4>
+              <p data-i18n="faqA1">
+                公测阶段版本采用临时（ad-hoc）签名，目前正在筹集每年 99 美元的 Apple Developer ID 费用。在启用 Apple 公证前，macOS Gatekeeper 会对网络下载的应用发出提示。
+              </p>
+            </div>
+            <div class="faq-item">
+              <h4 data-i18n="faqQ2">xattr 命令的作用是什么？</h4>
+              <p data-i18n-html="faqA2">
+                执行 <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> 仅会移除 Seek.app 的浏览器下载隔离标记。由于 Homebrew 5.0+ 移除了 <code>--no-quarantine</code> 参数，需手动执行一次该步骤。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>amboorg</strong>
+        <span aria-hidden="true">·</span>
+        <span data-i18n="footerNote">面向 macOS 12+ 的原生 Soulseek 客户端</span>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/amboorg/seek-macos" target="_blank" rel="noopener noreferrer">seek-macos</a>
+        <a href="https://github.com/amboorg/seek-macos/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/amboorg/seek-macos/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/amboorg/homebrew-tap" target="_blank" rel="noopener noreferrer">homebrew-tap</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Screenshot preview">
+    <div class="lightbox-dialog">
+      <img id="lightbox-img" class="lightbox-img" src="../assets/main-dark.webp" alt="">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <div class="lightbox-controls">
+          <button type="button" id="lightbox-prev" class="lightbox-btn" data-i18n="prev">上一张</button>
+          <button type="button" id="lightbox-next" class="lightbox-btn" data-i18n="next">下一张</button>
+          <button type="button" id="lightbox-close" class="lightbox-btn" data-i18n="close">关闭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>

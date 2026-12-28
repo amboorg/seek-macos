@@ -1,5 +1,5 @@
 /* Seek for macOS — Landing interactivity:
-   - Instant EN / RU i18n with localStorage & URL (?lang= / /en/ / /ru/) support
+   - Instant 12-language i18n with localStorage & URL (?lang= / /<code>/) support
    - GitHub Releases latest fetch with sessionStorage cache & static fallback
    - App Showcase tabs + accessible Lightbox
    - One-click clipboard copy with feedback
@@ -17,6 +17,23 @@
   const STORAGE_LANG_KEY = "seek_lang";
   const CACHE_RELEASE_KEY = "seek_latest_release_v1";
   const CACHE_TTL_MS = 10 * 60 * 1000;
+
+  const LANGUAGES = [
+    { code: "en", htmlLang: "en", ogLocale: "en_US", short: "EN", native: "English" },
+    { code: "ru", htmlLang: "ru", ogLocale: "ru_RU", short: "RU", native: "Русский" },
+    { code: "de", htmlLang: "de", ogLocale: "de_DE", short: "DE", native: "Deutsch" },
+    { code: "fr", htmlLang: "fr", ogLocale: "fr_FR", short: "FR", native: "Français" },
+    { code: "es", htmlLang: "es", ogLocale: "es_ES", short: "ES", native: "Español" },
+    { code: "it", htmlLang: "it", ogLocale: "it_IT", short: "IT", native: "Italiano" },
+    { code: "pt", htmlLang: "pt", ogLocale: "pt_BR", short: "PT", native: "Português" },
+    { code: "pl", htmlLang: "pl", ogLocale: "pl_PL", short: "PL", native: "Polski" },
+    { code: "ja", htmlLang: "ja", ogLocale: "ja_JP", short: "JA", native: "日本語" },
+    { code: "zh", htmlLang: "zh-Hans", ogLocale: "zh_CN", short: "中文", native: "简体中文" },
+    { code: "ko", htmlLang: "ko", ogLocale: "ko_KR", short: "KO", native: "한국어" },
+    { code: "th", htmlLang: "th", ogLocale: "th_TH", short: "TH", native: "ไทย" },
+  ];
+
+  const LANG_MAP = Object.fromEntries(LANGUAGES.map((l) => [l.code, l]));
 
   const root = document.documentElement;
   const assetBase = document.body?.dataset?.assets || "./assets";
@@ -191,6 +208,846 @@
       next: "Вперёд",
       versionTemplate: "{ver} · {size} Universal · macOS 12+",
     },
+    de: {
+      pageTitle: "Seek — Nativer Soulseek-Client für macOS",
+      pageDescription:
+        "Nativer Swift 6 & SwiftUI Soulseek-Client für macOS mit integriertem vDSP-Spektrogramm, Hover Freeze, CDJ-sicherem AIFF-Export und null Telemetrie.",
+      navFeatures: "Funktionen",
+      navInstall: "Installation",
+      navGithub: "GitHub",
+      heroTitle: "Nativer Soulseek-Client für macOS.",
+      heroSubtitle:
+        "Entwickelt in Swift 6 & SwiftUI mit integriertem vDSP-Spektrogramm und CDJ-sicherem AIFF-Export. Kein Qt, kein Electron, keine Telemetrie.",
+      downloadCta: "Für macOS laden",
+      githubCta: "GitHub",
+      brewLabel: "Per Homebrew installieren",
+      brewTag: "Universal · macOS 12+",
+      copy: "Kopieren",
+      copied: "Kopiert!",
+      quarantineLabel: "Erster Start (Ad-hoc-signiert):",
+      tabSearch: "Suche & Hover Freeze",
+      tabSpectrogram: "vDSP-Spektrogramm",
+      tabThemes: "Themes & Club Booth",
+      expand: "Vergrößern",
+      zoomHint: "Zum Vergrößern anklicken",
+      capSearch:
+        "Multi-Tab-Suche mit Hover Freeze (Liste pausiert unter dem Cursor), Lossless-Priorisierung und einklappbaren Transfers.",
+      capSpectrogram:
+        "1-Klick-Spektrogramm mit Accelerate vDSP, DR14, True Peak dBTP, Fake-Lossless-Prüfung und Abspielkopf-Scrubbing.",
+      capThemes:
+        "Vier integrierte Studio-Themes — Editorial Light, Editorial Dark, gedimmter Club Booth und Classic 2003 — plus eigene .seektheme-Dateien.",
+      featuresEyebrow: "Gebaut für macOS",
+      featuresTitle: "Schnell, fokussiert und für Audiobibliotheken gebaut.",
+      featuresLead:
+        "Alle Kernfunktionen laufen nativ auf Apple-Frameworks — ohne Webview-Ballast und ohne externe Laufzeitabhängigkeiten.",
+      f1Pill: "~6.1 MB Universal",
+      f1Title: "Natives Swift 6 / SwiftUI",
+      f1Desc:
+        "Kompaktes Universal Binary für Apple Silicon & Intel (macOS 12+ Monterey). Reines SwiftUI, AppKit, AVFoundation und Accelerate ohne Rosetta oder Electron.",
+      f2Pill: "Accelerate FFT",
+      f2Title: "Integriertes vDSP-Spektrogramm",
+      f2Desc:
+        "Prüfe FLAC- und AIFF-Dateien direkt im Client. Erkenne verlustbehaftete Transcodes sofort mit DR14, True Peak dBTP und 1-Klick-Suche nach sauberer Kopie.",
+      f3Pill: "Kein Verklicken",
+      f3Title: "Hover Freeze & Kurzbefehle",
+      f3Desc:
+        "Eingehende Suchergebnisse pausieren automatisch beim Überfahren mit der Maus, damit Zeilen nicht springen — ergänzt durch native macOS-Kurzbefehle.",
+      f4Pill: "Pioneer CDJ / rekordbox",
+      f4Title: "CDJ-sicherer AIFF-Export",
+      f4Desc:
+        "Reine Swift-Konvertierung von FLAC, WAV, ALAC und M4A in Club-AIFF: 44,1/48 kHz, 16/24-Bit PCM, Baseline-JPEG-Cover, ID3v2.3-Tags und FAT32-sichere Namen.",
+      f5Pill: "NSWorkspace Guard",
+      f5Title: "External Drive Guard",
+      f5Desc:
+        "Überwacht externe SSDs/HDDs und friert deinen ShareIndex beim Trennen ein, damit Peers dich nicht wegen 0 geteilter Dateien automatisch sperren.",
+      f6Pill: "Rein lokal",
+      f6Title: "Keine Telemetrie",
+      f6Desc:
+        "Keine Analysen, keine Tracker, keine Drittserver. Der Datenverkehr geht nur an Soulseek-Peers und GitHub Releases für optionale Sparkle-Updates — prüfbar mit Little Snitch oder LuLu.",
+      installEyebrow: "Schnellinstallation",
+      installTitle: "In 30 Sekunden startklar.",
+      installLead:
+        "Per Homebrew installieren oder das Universal-ZIP direkt aus den GitHub Releases laden.",
+      brewCardTitle: "Homebrew",
+      recommended: "Empfohlen",
+      brewStep1: "Cask aus dem offiziellen Tap installieren:",
+      brewStep2: "macOS-Quarantäne vor dem ersten Start entfernen:",
+      brewStep3: "Jederzeit auf neue Versionen aktualisieren:",
+      zipCardTitle: "Manuelles ZIP",
+      zipCardBadge: "Direktdownload",
+      zipStep1Prefix: "Lade und entpacke ",
+      zipStep1Suffix: " aus den GitHub Releases.",
+      zipStep2: "Ziehe Seek.app in deinen Ordner /Applications.",
+      zipStep3: "Quarantäne-Attribut einmalig entfernen:",
+      faqTitle: "FAQ zu Gatekeeper & Ad-hoc-Signierung",
+      faqQ1: "Warum zeigt macOS beim ersten Start eine Warnung?",
+      faqA1:
+        "In der Public Beta sind Seek-Builds ad-hoc signiert, bis die 99 $/Jahr für eine Apple Developer ID finanziert sind. Bis zur Apple-Notarisierung warnt macOS Gatekeeper bei Internet-Downloads.",
+      faqQ2: "Was bewirkt der xattr-Befehl?",
+      faqA2:
+        "<code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> entfernt lediglich die Download-Quarantäne-Markierung von Seek.app. Da Homebrew 5.0+ <code>--no-quarantine</code> entfernt hat, ersetzt dieser einmalige Schritt das Flag.",
+      footerNote: "Nativer Soulseek-Client für macOS 12+",
+      close: "Schließen",
+      prev: "Zurück",
+      next: "Weiter",
+      versionTemplate: "{ver} · {size} Universal · macOS 12+",
+    },
+    fr: {
+      pageTitle: "Seek — Client Soulseek natif pour macOS",
+      pageDescription:
+        "Client Soulseek natif en Swift 6 et SwiftUI pour macOS avec spectrogramme vDSP intégré, Hover Freeze, export AIFF compatible CDJ et zéro télémétrie.",
+      navFeatures: "Fonctionnalités",
+      navInstall: "Installation",
+      navGithub: "GitHub",
+      heroTitle: "Client Soulseek natif pour macOS.",
+      heroSubtitle:
+        "Conçu en Swift 6 et SwiftUI avec analyseur de spectrogramme vDSP intégré et export AIFF compatible CDJ. Zéro Qt, zéro Electron, zéro télémétrie.",
+      downloadCta: "Télécharger pour macOS",
+      githubCta: "GitHub",
+      brewLabel: "Installer via Homebrew",
+      brewTag: "Universal · macOS 12+",
+      copy: "Copier",
+      copied: "Copié !",
+      quarantineLabel: "Premier lancement (signature ad-hoc) :",
+      tabSearch: "Recherche & Hover Freeze",
+      tabSpectrogram: "Spectrogramme vDSP",
+      tabThemes: "Thèmes & Club Booth",
+      expand: "Agrandir",
+      zoomHint: "Cliquer sur l'aperçu pour agrandir",
+      capSearch:
+        "Recherche multi-onglets avec Hover Freeze (la liste se fige sous le curseur), classement prioritaire lossless et transferts repliables.",
+      capSpectrogram:
+        "Inspecteur de spectrogramme Accelerate vDSP en un clic avec DR14, True Peak dBTP, détection des faux lossless et lecture directe.",
+      capThemes:
+        "Quatre thèmes studio intégrés — Editorial Light, Editorial Dark, Club Booth basse luminosité et Classic 2003 — plus vos fichiers .seektheme.",
+      featuresEyebrow: "Conçu pour macOS",
+      featuresTitle: "Rapide, précis et pensé pour les audiothèques.",
+      featuresLead:
+        "Chaque fonction clé s'exécute nativement sur les frameworks Apple — sans lourdeur webview ni dépendances externes.",
+      f1Pill: "~6.1 Mo Universal",
+      f1Title: "Swift 6 / SwiftUI natif",
+      f1Desc:
+        "Binaire universel compact pour Apple Silicon et Intel (macOS 12+ Monterey). Pur SwiftUI, AppKit, AVFoundation et Accelerate, sans Rosetta ni Electron.",
+      f2Pill: "Accelerate FFT",
+      f2Title: "Spectrogramme vDSP intégré",
+      f2Desc:
+        "Vérifiez l'intégrité des fichiers FLAC et AIFF directement dans le client. Repérez les transcodages et upconverts instantanément avec DR14 et True Peak dBTP.",
+      f3Pill: "Zéro faux clic",
+      f3Title: "Hover Freeze & Raccourcis",
+      f3Desc:
+        "Les résultats entrants se figent automatiquement au survol pour éviter que les lignes ne sautent sous le pointeur, avec raccourcis macOS natifs.",
+      f4Pill: "Pioneer CDJ / rekordbox",
+      f4Title: "Export AIFF compatible CDJ",
+      f4Desc:
+        "Conversion 100 % Swift de FLAC, WAV, ALAC et M4A en AIFF prêt pour le club : 44,1/48 kHz, PCM 16/24 bits, pochettes JPEG baseline, tags ID3v2.3 et noms FAT32.",
+      f5Pill: "Protection disques",
+      f5Title: "External Drive Guard",
+      f5Desc:
+        "Surveille le montage des SSD/HDD externes et fige votre ShareIndex en cas de déconnexion afin d'éviter tout bannissement automatique pour 0 fichier partagé.",
+      f6Pill: "100 % local",
+      f6Title: "Zéro télémétrie",
+      f6Desc:
+        "Aucune analytique, aucun traqueur, aucun serveur tiers. Le trafic va uniquement vers Soulseek et GitHub Releases pour les mises à jour Sparkle — vérifiable avec Little Snitch ou LuLu.",
+      installEyebrow: "Installation rapide",
+      installTitle: "Prêt à l'emploi en 30 secondes.",
+      installLead:
+        "Installez via Homebrew ou téléchargez directement l'archive Universal ZIP depuis GitHub Releases.",
+      brewCardTitle: "Homebrew",
+      recommended: "Recommandé",
+      brewStep1: "Installer le cask depuis le tap officiel :",
+      brewStep2: "Lever la quarantaine macOS avant le premier lancement :",
+      brewStep3: "Mettre à jour à tout moment :",
+      zipCardTitle: "ZIP manuel",
+      zipCardBadge: "Téléchargement direct",
+      zipStep1Prefix: "Téléchargez et décompressez ",
+      zipStep1Suffix: " depuis GitHub Releases.",
+      zipStep2: "Glissez Seek.app dans votre dossier /Applications.",
+      zipStep3: "Supprimez l'attribut de quarantaine une seule fois :",
+      faqTitle: "FAQ Gatekeeper & signature ad-hoc",
+      faqQ1: "Pourquoi macOS affiche-t-il un avertissement au premier lancement ?",
+      faqA1:
+        "Durant la bêta publique, Seek utilise une signature ad-hoc le temps de financer l'Apple Developer ID (99 $/an). En attendant la notarisation Apple, Gatekeeper signale les apps téléchargées sur Internet.",
+      faqQ2: "Que fait la commande xattr ?",
+      faqA2:
+        "La commande <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> retire uniquement le drapeau de quarantaine de Seek.app. Homebrew 5.0+ ayant retiré <code>--no-quarantine</code>, cette étape unique le remplace.",
+      footerNote: "Client Soulseek natif pour macOS 12+",
+      close: "Fermer",
+      prev: "Préc.",
+      next: "Suiv.",
+      versionTemplate: "{ver} · {size} Universal · macOS 12+",
+    },
+    es: {
+      pageTitle: "Seek — Cliente Soulseek nativo para macOS",
+      pageDescription:
+        "Cliente Soulseek nativo en Swift 6 y SwiftUI para macOS con espectrograma vDSP integrado, Hover Freeze, exportación AIFF para CDJ y cero telemetría.",
+      navFeatures: "Funciones",
+      navInstall: "Instalación",
+      navGithub: "GitHub",
+      heroTitle: "Cliente Soulseek nativo para macOS.",
+      heroSubtitle:
+        "Creado en Swift 6 y SwiftUI con espectrograma vDSP integrado y exportación AIFF segura para CDJ. Sin Qt, sin Electron y sin telemetría.",
+      downloadCta: "Descargar para macOS",
+      githubCta: "GitHub",
+      brewLabel: "Instalar con Homebrew",
+      brewTag: "Universal · macOS 12+",
+      copy: "Copiar",
+      copied: "¡Copiado!",
+      quarantineLabel: "Primer inicio (firma ad-hoc):",
+      tabSearch: "Búsqueda y Hover Freeze",
+      tabSpectrogram: "Espectrograma vDSP",
+      tabThemes: "Temas y Club Booth",
+      expand: "Ampliar",
+      zoomHint: "Haz clic en la vista previa para ampliar",
+      capSearch:
+        "Búsqueda multipestaña con Hover Freeze (la lista se congela bajo el cursor), prioridad lossless y transferencias plegables.",
+      capSpectrogram:
+        "Inspector de espectrograma Accelerate vDSP en 1 clic con DR14, True Peak dBTP, detección de falsos lossless y preescucha.",
+      capThemes:
+        "Cuatro temas de estudio integrados — Editorial Light, Editorial Dark, Club Booth tenue y Classic 2003 — además de archivos .seektheme.",
+      featuresEyebrow: "Hecho para macOS",
+      featuresTitle: "Rápido, preciso y diseñado para colecciones de audio.",
+      featuresLead:
+        "Cada función principal corre de forma nativa sobre frameworks de Apple — sin webviews pesados ni dependencias externas.",
+      f1Pill: "~6.1 MB Universal",
+      f1Title: "Swift 6 / SwiftUI nativo",
+      f1Desc:
+        "Binario universal compacto para Apple Silicon e Intel (macOS 12+ Monterey). SwiftUI, AppKit, AVFoundation y Accelerate puros, sin Rosetta ni Electron.",
+      f2Pill: "Accelerate FFT",
+      f2Title: "Espectrograma vDSP integrado",
+      f2Desc:
+        "Verifica la calidad de FLAC y AIFF dentro del propio cliente. Detecta transcodes y upconverts al instante con DR14, True Peak dBTP y búsqueda de copia limpia.",
+      f3Pill: "Cero clics fallidos",
+      f3Title: "Hover Freeze y atajos",
+      f3Desc:
+        "Los resultados entrantes se pausan automáticamente al pasar el ratón para que las filas no salten bajo el cursor, junto con atajos nativos de macOS.",
+      f4Pill: "Pioneer CDJ / rekordbox",
+      f4Title: "Exportación AIFF para CDJ",
+      f4Desc:
+        "Conversión pura en Swift de FLAC, WAV, ALAC y M4A a AIFF listo para cabina: 44.1/48 kHz, PCM 16/24-bit, portadas JPEG baseline, etiquetas ID3v2.3 y nombres FAT32.",
+      f5Pill: "Protección de discos",
+      f5Title: "External Drive Guard",
+      f5Desc:
+        "Vigila el montaje de SSD/HDD externos y congela tu ShareIndex si se desconectan, evitando bloqueos automáticos por reportar 0 archivos compartidos.",
+      f6Pill: "Solo local",
+      f6Title: "Cero telemetría",
+      f6Desc:
+        "Sin analíticas, sin rastreadores y sin servidores de terceros. El tráfico solo va a Soulseek y GitHub Releases para actualizaciones Sparkle — comprobable con Little Snitch o LuLu.",
+      installEyebrow: "Instalación rápida",
+      installTitle: "Listo para usar en 30 segundos.",
+      installLead:
+        "Instala mediante Homebrew o descarga el archivo Universal ZIP directamente desde GitHub Releases.",
+      brewCardTitle: "Homebrew",
+      recommended: "Recomendado",
+      brewStep1: "Instala el cask desde el tap oficial:",
+      brewStep2: "Quita la cuarentena de macOS antes de abrirlo:",
+      brewStep3: "Actualiza a nuevas versiones en cualquier momento:",
+      zipCardTitle: "ZIP manual",
+      zipCardBadge: "Descarga directa",
+      zipStep1Prefix: "Descarga y descomprime ",
+      zipStep1Suffix: " desde GitHub Releases.",
+      zipStep2: "Arrastra Seek.app a tu carpeta /Applications.",
+      zipStep3: "Elimina el atributo de cuarentena una sola vez:",
+      faqTitle: "Preguntas sobre Gatekeeper y firma ad-hoc",
+      faqQ1: "¿Por qué macOS muestra un aviso al abrirlo por primera vez?",
+      faqA1:
+        "Durante la beta pública las compilaciones tienen firma ad-hoc mientras se financia el Apple Developer ID ($99/año). Hasta activar la notarización de Apple, Gatekeeper avisa con apps descargadas de Internet.",
+      faqQ2: "¿Qué hace el comando xattr?",
+      faqA2:
+        "Ejecutar <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> elimina únicamente la marca de cuarentena de descarga de Seek.app. Homebrew 5.0+ eliminó <code>--no-quarantine</code>, así que este paso único lo sustituye.",
+      footerNote: "Cliente Soulseek nativo para macOS 12+",
+      close: "Cerrar",
+      prev: "Anterior",
+      next: "Siguiente",
+      versionTemplate: "{ver} · {size} Universal · macOS 12+",
+    },
+    it: {
+      pageTitle: "Seek — Client Soulseek nativo per macOS",
+      pageDescription:
+        "Client Soulseek nativo in Swift 6 e SwiftUI per macOS con spettrogramma vDSP integrato, Hover Freeze, esportazione AIFF sicura per CDJ e zero telemetria.",
+      navFeatures: "Funzioni",
+      navInstall: "Installazione",
+      navGithub: "GitHub",
+      heroTitle: "Client Soulseek nativo per macOS.",
+      heroSubtitle:
+        "Scritto in Swift 6 e SwiftUI con analizzatore di spettrogramma vDSP integrato ed export AIFF per CDJ. Niente Qt, niente Electron, zero telemetria.",
+      downloadCta: "Scarica per macOS",
+      githubCta: "GitHub",
+      brewLabel: "Installa tramite Homebrew",
+      brewTag: "Universal · macOS 12+",
+      copy: "Copia",
+      copied: "Copiato!",
+      quarantineLabel: "Primo avvio (firma ad-hoc):",
+      tabSearch: "Ricerca e Hover Freeze",
+      tabSpectrogram: "Spettrogramma vDSP",
+      tabThemes: "Temi e Club Booth",
+      expand: "Ingrandisci",
+      zoomHint: "Clicca sull'anteprima per ingrandire",
+      capSearch:
+        "Ricerca multi-scheda con Hover Freeze (l'elenco si ferma sotto il cursore), priorità lossless e trasferimenti comprimibili.",
+      capSpectrogram:
+        "Ispettore spettrogramma Accelerate vDSP in 1 clic con DR14, True Peak dBTP, controllo falsi lossless e ascolto rapido.",
+      capThemes:
+        "Quattro temi studio integrati — Editorial Light, Editorial Dark, Club Booth a bassa luminosità e Classic 2003 — più file .seektheme personalizzati.",
+      featuresEyebrow: "Progettato per macOS",
+      featuresTitle: "Veloce, essenziale e pensato per le librerie audio.",
+      featuresLead:
+        "Tutte le funzioni principali girano nativamente sui framework Apple — senza webview pesanti né dipendenze esterne.",
+      f1Pill: "~6.1 MB Universal",
+      f1Title: "Swift 6 / SwiftUI nativo",
+      f1Desc:
+        "Universal Binary compatto per Apple Silicon e Intel (macOS 12+ Monterey). Puro SwiftUI, AppKit, AVFoundation e Accelerate senza Rosetta né Electron.",
+      f2Pill: "Accelerate FFT",
+      f2Title: "Spettrogramma vDSP integrato",
+      f2Desc:
+        "Verifica subito l'integrità di FLAC e AIFF dentro il client. Individua transcode e upconvert con DR14, True Peak dBTP e ricerca copia pulita in 1 clic.",
+      f3Pill: "Zero clic errati",
+      f3Title: "Hover Freeze e scorciatoie",
+      f3Desc:
+        "I risultati in arrivo si congelano automaticamente al passaggio del mouse evitando spostamenti improvvisi, con scorciatoie native macOS.",
+      f4Pill: "Pioneer CDJ / rekordbox",
+      f4Title: "Export AIFF sicuro per CDJ",
+      f4Desc:
+        "Conversione in puro Swift da FLAC, WAV, ALAC e M4A in AIFF da club: 44.1/48 kHz, PCM 16/24-bit, copertine JPEG baseline, tag ID3v2.3 e nomi FAT32.",
+      f5Pill: "Protezione dischi",
+      f5Title: "External Drive Guard",
+      f5Desc:
+        "Monitora SSD e HDD esterni e congela lo ShareIndex in caso di disconnessione, evitando ban automatici per 0 file condivisi.",
+      f6Pill: "Solo locale",
+      f6Title: "Zero telemetria",
+      f6Desc:
+        "Nessuna analitica, nessun tracker, nessun server di terze parti. Il traffico va solo ai peer Soulseek e a GitHub Releases per gli aggiornamenti Sparkle — verificabile con Little Snitch o LuLu.",
+      installEyebrow: "Installazione rapida",
+      installTitle: "Pronto all'uso in 30 secondi.",
+      installLead:
+        "Installa con Homebrew oppure scarica direttamente il pacchetto Universal ZIP da GitHub Releases.",
+      brewCardTitle: "Homebrew",
+      recommended: "Consigliato",
+      brewStep1: "Installa il cask dal tap ufficiale:",
+      brewStep2: "Rimuovi la quarantena macOS prima del primo avvio:",
+      brewStep3: "Aggiorna alle nuove versioni in qualsiasi momento:",
+      zipCardTitle: "ZIP manuale",
+      zipCardBadge: "Download diretto",
+      zipStep1Prefix: "Scarica ed estrai ",
+      zipStep1Suffix: " da GitHub Releases.",
+      zipStep2: "Trascina Seek.app nella cartella /Applications.",
+      zipStep3: "Rimuovi l'attributo di quarantena una sola volta:",
+      faqTitle: "FAQ su Gatekeeper e firma ad-hoc",
+      faqQ1: "Perché macOS mostra un avviso al primo avvio?",
+      faqA1:
+        "Durante la Public Beta le build hanno firma ad-hoc finché non sarà finanziato l'Apple Developer ID (99 $/anno). Prima della notarizzazione Apple, Gatekeeper segnala le app scaricate da Internet.",
+      faqQ2: "Cosa fa il comando xattr?",
+      faqA2:
+        "<code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> rimuove solo il flag di quarantena del download da Seek.app. Homebrew 5.0+ ha rimosso <code>--no-quarantine</code>, quindi questo passaggio unico lo sostituisce.",
+      footerNote: "Client Soulseek nativo per macOS 12+",
+      close: "Chiudi",
+      prev: "Prec.",
+      next: "Succ.",
+      versionTemplate: "{ver} · {size} Universal · macOS 12+",
+    },
+    pt: {
+      pageTitle: "Seek — Cliente Soulseek nativo para macOS",
+      pageDescription:
+        "Cliente Soulseek nativo em Swift 6 e SwiftUI para macOS com espectrograma vDSP integrado, Hover Freeze, exportação AIFF para CDJ e zero telemetria.",
+      navFeatures: "Recursos",
+      navInstall: "Instalação",
+      navGithub: "GitHub",
+      heroTitle: "Cliente Soulseek nativo para macOS.",
+      heroSubtitle:
+        "Feito em Swift 6 e SwiftUI com espectrograma vDSP integrado e exportação AIFF segura para CDJ. Sem Qt, sem Electron e zero telemetria.",
+      downloadCta: "Baixar para macOS",
+      githubCta: "GitHub",
+      brewLabel: "Instalar via Homebrew",
+      brewTag: "Universal · macOS 12+",
+      copy: "Copiar",
+      copied: "Copiado!",
+      quarantineLabel: "Primeiro uso (assinatura ad-hoc):",
+      tabSearch: "Busca e Hover Freeze",
+      tabSpectrogram: "Espectrograma vDSP",
+      tabThemes: "Temas e Club Booth",
+      expand: "Ampliar",
+      zoomHint: "Clique na imagem para ampliar",
+      capSearch:
+        "Busca com várias abas, Hover Freeze (a lista pausa sob o cursor), prioridade lossless e transferências recolhíveis.",
+      capSpectrogram:
+        "Inspetor de espectrograma Accelerate vDSP em 1 clique com DR14, True Peak dBTP, auditoria de falsos lossless e pré-escuta.",
+      capThemes:
+        "Quatro temas de estúdio integrados — Editorial Light, Editorial Dark, Club Booth para pouca luz e Classic 2003 — além de arquivos .seektheme.",
+      featuresEyebrow: "Feito para macOS",
+      featuresTitle: "Rápido, objetivo e feito para bibliotecas de áudio.",
+      featuresLead:
+        "Todos os recursos principais rodam nativamente nos frameworks da Apple — sem webviews pesados e sem dependências externas.",
+      f1Pill: "~6.1 MB Universal",
+      f1Title: "Swift 6 / SwiftUI nativo",
+      f1Desc:
+        "Binário Universal compacto para Apple Silicon e Intel (macOS 12+ Monterey). SwiftUI, AppKit, AVFoundation e Accelerate puros, sem Rosetta ou Electron.",
+      f2Pill: "Accelerate FFT",
+      f2Title: "Espectrograma vDSP integrado",
+      f2Desc:
+        "Verifique a integridade de FLAC e AIFF dentro do cliente. Detecte transcodes e upconverts na hora com DR14, True Peak dBTP e busca de cópia limpa em 1 clique.",
+      f3Pill: "Sem cliques errados",
+      f3Title: "Hover Freeze e atalhos",
+      f3Desc:
+        "Os resultados recebidos pausam automaticamente ao passar o mouse para as linhas não pularem sob o ponteiro, com atalhos nativos do macOS.",
+      f4Pill: "Pioneer CDJ / rekordbox",
+      f4Title: "Exportação AIFF para CDJ",
+      f4Desc:
+        "Conversão 100% Swift de FLAC, WAV, ALAC e M4A para AIFF pronto para pista: 44.1/48 kHz, PCM 16/24-bit, capas JPEG baseline, tags ID3v2.3 e nomes FAT32.",
+      f5Pill: "Proteção de discos",
+      f5Title: "External Drive Guard",
+      f5Desc:
+        "Monitora SSDs/HDDs externos e congela seu ShareIndex ao desconectar, evitando banimentos automáticos por reportar 0 arquivos compartilhados.",
+      f6Pill: "100% local",
+      f6Title: "Zero telemetria",
+      f6Desc:
+        "Sem analytics, sem rastreadores e sem servidores de terceiros. O tráfego vai apenas aos peers do Soulseek e ao GitHub Releases para atualizações Sparkle — verificável no Little Snitch ou LuLu.",
+      installEyebrow: "Instalação rápida",
+      installTitle: "Pronto para rodar em 30 segundos.",
+      installLead:
+        "Instale via Homebrew ou baixe o arquivo Universal ZIP diretamente no GitHub Releases.",
+      brewCardTitle: "Homebrew",
+      recommended: "Recomendado",
+      brewStep1: "Instale o cask pelo tap oficial:",
+      brewStep2: "Remova a quarentena do macOS antes de abrir:",
+      brewStep3: "Atualize para novas versões quando quiser:",
+      zipCardTitle: "ZIP manual",
+      zipCardBadge: "Download direto",
+      zipStep1Prefix: "Baixe e descompacte ",
+      zipStep1Suffix: " no GitHub Releases.",
+      zipStep2: "Arraste o Seek.app para a pasta /Applications.",
+      zipStep3: "Limpe o atributo de quarentena uma única vez:",
+      faqTitle: "FAQ sobre Gatekeeper e assinatura ad-hoc",
+      faqQ1: "Por que o macOS exibe um aviso na primeira abertura?",
+      faqA1:
+        "Durante o Public Beta, as compilações usam assinatura ad-hoc enquanto arrecadamos US$ 99/ano para o Apple Developer ID. Até a notarização da Apple estar ativa, o Gatekeeper alerta sobre apps baixados da internet.",
+      faqQ2: "O que faz o comando xattr?",
+      faqA2:
+        "Rodar <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> remove apenas a marca de quarentena do download em Seek.app. O Homebrew 5.0+ removeu <code>--no-quarantine</code>, então este passo único o substitui.",
+      footerNote: "Cliente Soulseek nativo para macOS 12+",
+      close: "Fechar",
+      prev: "Anterior",
+      next: "Próxima",
+      versionTemplate: "{ver} · {size} Universal · macOS 12+",
+    },
+    pl: {
+      pageTitle: "Seek — Natywny klient Soulseek dla macOS",
+      pageDescription:
+        "Natywny klient Soulseek w Swift 6 i SwiftUI dla macOS z wbudowanym spektrogramem vDSP, Hover Freeze, eksportem AIFF pod CDJ i zerową telemetrią.",
+      navFeatures: "Funkcje",
+      navInstall: "Instalacja",
+      navGithub: "GitHub",
+      heroTitle: "Natywny klient Soulseek dla macOS.",
+      heroSubtitle:
+        "Napisany w Swift 6 i SwiftUI z wbudowanym spektrogramem vDSP i eksportem AIFF dla CDJ. Bez Qt, bez Electrona i bez telemetrii.",
+      downloadCta: "Pobierz dla macOS",
+      githubCta: "GitHub",
+      brewLabel: "Instalacja przez Homebrew",
+      brewTag: "Universal · macOS 12+",
+      copy: "Kopiuj",
+      copied: "Skopiowano!",
+      quarantineLabel: "Pierwsze uruchomienie (podpis ad-hoc):",
+      tabSearch: "Szukanie i Hover Freeze",
+      tabSpectrogram: "Spektrogram vDSP",
+      tabThemes: "Motywy i Club Booth",
+      expand: "Powiększ",
+      zoomHint: "Kliknij podgląd, aby powiększyć",
+      capSearch:
+        "Wyszukiwanie w wielu kartach z Hover Freeze (lista zatrzymuje się pod kursorem), priorytetem lossless i zwijanymi transferami.",
+      capSpectrogram:
+        "Inspektor spektrogramu Accelerate vDSP jednym kliknięciem z DR14, True Peak dBTP, wykrywaniem fake-lossless i odsłuchem.",
+      capThemes:
+        "Cztery wbudowane motywy studyjne — Editorial Light, Editorial Dark, przyciemniony Club Booth i Classic 2003 — oraz własne pliki .seektheme.",
+      featuresEyebrow: "Stworzony dla macOS",
+      featuresTitle: "Szybki, przejrzysty i zaprojektowany pod biblioteki audio.",
+      featuresLead:
+        "Wszystkie kluczowe funkcje działają natywnie na frameworkach Apple — bez ciężkiego webview i zewnętrznych zależności.",
+      f1Pill: "~6.1 MB Universal",
+      f1Title: "Natywny Swift 6 / SwiftUI",
+      f1Desc:
+        "Kompaktowy Universal Binary dla Apple Silicon i Intel (macOS 12+ Monterey). Czysty SwiftUI, AppKit, AVFoundation i Accelerate bez Rosetty i Electrona.",
+      f2Pill: "Accelerate FFT",
+      f2Title: "Wbudowany spektrogram vDSP",
+      f2Desc:
+        "Sprawdzaj jakość FLAC i AIFF bezpośrednio w kliencie. Natychmiast wykrywaj stratne transkody dzięki DR14, True Peak dBTP i wyszukiwaniu czystej kopii.",
+      f3Pill: "Zero pomyłek",
+      f3Title: "Hover Freeze i skróty",
+      f3Desc:
+        "Napływające wyniki zatrzymują się automatycznie po najechaniu kursorem, więc wiersze nie uciekają podczas klikania — plus pełne skróty macOS.",
+      f4Pill: "Pioneer CDJ / rekordbox",
+      f4Title: "Eksport AIFF bezpieczny dla CDJ",
+      f4Desc:
+        "Konwersja w czystym Swifcie z FLAC, WAV, ALAC i M4A do klubowego AIFF: 44,1/48 kHz, 16/24-bit PCM, okładki baseline JPEG, tagi ID3v2.3 i nazwy FAT32.",
+      f5Pill: "Ochrona dysków",
+      f5Title: "External Drive Guard",
+      f5Desc:
+        "Monitoruje zewnętrzne dyski SSD/HDD i zamraża pamięć podręczną ShareIndex po odłączeniu, chroniąc przed automatycznym banem za 0 udostępnionych plików.",
+      f6Pill: "Tylko lokalnie",
+      f6Title: "Zero telemetrii",
+      f6Desc:
+        "Bez analityki, bez trackerów i bez zewnętrznych serwerów. Ruch trafia wyłącznie do sieci Soulseek i GitHub Releases dla opcjonalnych aktualizacji Sparkle — sprawdzisz to w Little Snitch lub LuLu.",
+      installEyebrow: "Szybka instalacja",
+      installTitle: "Gotowy do działania w 30 sekund.",
+      installLead:
+        "Zainstaluj przez Homebrew albo pobierz gotowe archiwum Universal ZIP z GitHub Releases.",
+      brewCardTitle: "Homebrew",
+      recommended: "Zalecane",
+      brewStep1: "Zainstaluj cask z oficjalnego tapa:",
+      brewStep2: "Zdejmij kwarantannę macOS przed pierwszym uruchomieniem:",
+      brewStep3: "Aktualizuj do nowych wersji w dowolnym momencie:",
+      zipCardTitle: "Ręczny ZIP",
+      zipCardBadge: "Bezpośrednie pobranie",
+      zipStep1Prefix: "Pobierz i rozpakuj ",
+      zipStep1Suffix: " z GitHub Releases.",
+      zipStep2: "Przeciągnij Seek.app do folderu /Applications.",
+      zipStep3: "Jednorazowo usuń atrybut kwarantanny:",
+      faqTitle: "FAQ: Gatekeeper i podpis ad-hoc",
+      faqQ1: "Dlaczego macOS wyświetla ostrzeżenie przy pierwszym uruchomieniu?",
+      faqA1:
+        "Podczas Public Beta wersje są podpisywane ad-hoc, dopóki zbieramy 99 $/rok na Apple Developer ID. Do czasu aktywacji notoryzacji Apple system Gatekeeper ostrzega przed aplikacjami z sieci.",
+      faqQ2: "Co robi polecenie xattr?",
+      faqA2:
+        "Polecenie <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> usuwa wyłącznie znacznik kwarantanny pobierania z Seek.app. Homebrew 5.0+ usunął flagę <code>--no-quarantine</code>, więc ten jednorazowy krok ją zastępuje.",
+      footerNote: "Natywny klient Soulseek dla macOS 12+",
+      close: "Zamknij",
+      prev: "Wstecz",
+      next: "Dalej",
+      versionTemplate: "{ver} · {size} Universal · macOS 12+",
+    },
+    ja: {
+      pageTitle: "Seek — macOS向けネイティブSoulseekクライアント",
+      pageDescription:
+        "Swift 6とSwiftUIで開発されたmacOS向けネイティブSoulseekクライアント。vDSPスペクトログラム内蔵、Hover Freeze、CDJ対応AIFF書き出し、テレメトリ一切なし。",
+      navFeatures: "機能",
+      navInstall: "インストール",
+      navGithub: "GitHub",
+      heroTitle: "macOS向けネイティブSoulseekクライアント。",
+      heroSubtitle:
+        "Swift 6とSwiftUIで構築。vDSPスペクトログラム解析とCDJ対応AIFF変換を内蔵。Qt・Electron不使用、テレメトリも一切ありません。",
+      downloadCta: "macOS版をダウンロード",
+      githubCta: "GitHub",
+      brewLabel: "Homebrewでインストール",
+      brewTag: "Universal · macOS 12+",
+      copy: "コピー",
+      copied: "コピーしました",
+      quarantineLabel: "初回起動時（アドホック署名）:",
+      tabSearch: "検索 & Hover Freeze",
+      tabSpectrogram: "vDSPスペクトログラム",
+      tabThemes: "テーマ & Club Booth",
+      expand: "拡大",
+      zoomHint: "クリックして拡大表示",
+      capSearch:
+        "マルチタブ検索、カーソル下のリスト更新を止めるHover Freeze、ロスレス優先順位付け、折りたたみ可能な転送管理。",
+      capSpectrogram:
+        "Accelerate vDSPによるワンクリック・スペクトログラム表示。DR14、True Peak dBTP、偽ロスレス判定、シーク試聴に対応。",
+      capThemes:
+        "Editorial Light、Editorial Dark、暗所向けClub Booth、Classic 2003の4テーマに加え、カスタム.seekthemeにも対応。",
+      featuresEyebrow: "macOSネイティブ設計",
+      featuresTitle: "高速・軽量、オーディオライブラリのために設計。",
+      featuresLead:
+        "すべての主要機能をApple純正フレームワーク上でネイティブ実行。重いWebViewや外部ランタイムは不要です。",
+      f1Pill: "約6.1 MB Universal",
+      f1Title: "ネイティブ Swift 6 / SwiftUI",
+      f1Desc:
+        "Apple Silicon・Intel両対応のコンパクトなUniversal Binary（macOS 12+ Monterey）。SwiftUI、AppKit、AVFoundation、Accelerateのみで動作し、ElectronやRosettaは不要です。",
+      f2Pill: "Accelerate FFT",
+      f2Title: "vDSPスペクトログラム内蔵",
+      f2Desc:
+        "FLACやAIFFの品質をクライアント内で即座に検証。DR14・True Peak dBTPの計測やアップコンバートの検出、クリーンコピーの再検索をワンクリックで実行できます。",
+      f3Pill: "誤クリック防止",
+      f3Title: "Hover Freeze & ショートカット",
+      f3Desc:
+        "検索結果にカーソルを合わせている間は表示が自動一時停止し、クリック直前の行ズレを防止。macOS標準のキーボード操作にも対応しています。",
+      f4Pill: "Pioneer CDJ / rekordbox",
+      f4Title: "CDJ対応AIFF書き出し",
+      f4Desc:
+        "FLAC・WAV・ALAC・M4AをSwiftのみでクラブ仕様のAIFFへ変換。44.1/48 kHz、16/24-bit PCM、ベースラインJPEGアートワーク、ID3v2.3タグ、FAT32安全なファイル名に対応。",
+      f5Pill: "外付けドライブ保護",
+      f5Title: "External Drive Guard",
+      f5Desc:
+        "外付けSSD/HDDの取り外しを検知してShareIndexのキャッシュを凍結。共有ファイル0件と誤認されてピアから自動BANされるのを防ぎます。",
+      f6Pill: "完全ローカル動作",
+      f6Title: "ゼロ・テレメトリ",
+      f6Desc:
+        "解析・トラッカー・独自バックエンドは一切なし。通信先はSoulseekネットワークと任意のSparkle更新用GitHub Releasesのみ。Little SnitchやLuLuで確認できます。",
+      installEyebrow: "クイックインストール",
+      installTitle: "30秒ですぐに使い始められます。",
+      installLead:
+        "Homebrewでインストールするか、GitHub ReleasesからUniversal ZIPを直接ダウンロードしてください。",
+      brewCardTitle: "Homebrew",
+      recommended: "おすすめ",
+      brewStep1: "公式tapからCaskをインストール:",
+      brewStep2: "初回起動前にmacOSの検疫属性を解除:",
+      brewStep3: "最新版へのアップデート:",
+      zipCardTitle: "手動ZIPインストール",
+      zipCardBadge: "直接ダウンロード",
+      zipStep1Prefix: "GitHub Releasesから ",
+      zipStep1Suffix: " をダウンロードして解凍します。",
+      zipStep2: "Seek.app を /Applications フォルダにドラッグします。",
+      zipStep3: "初回のみ検疫属性を解除します:",
+      faqTitle: "Gatekeeper・アドホック署名に関するFAQ",
+      faqQ1: "初回起動時にmacOSの警告が表示されるのはなぜですか？",
+      faqA1:
+        "パブリックベータ期間中はApple Developer ID（年額99ドル）の取得資金を集めているためアドホック署名となっています。Apple公証が有効になるまでGatekeeperの警告が表示されます。",
+      faqQ2: "xattrコマンドは何を行いますか？",
+      faqA2:
+        "<code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> はSeek.appに付与されたダウンロード検疫フラグのみを削除します。Homebrew 5.0以降で <code>--no-quarantine</code> が廃止されたため、初回のみこのコマンドが必要です。",
+      footerNote: "macOS 12+向けネイティブSoulseekクライアント",
+      close: "閉じる",
+      prev: "前へ",
+      next: "次へ",
+      versionTemplate: "{ver} · {size} Universal · macOS 12+",
+    },
+    zh: {
+      pageTitle: "Seek — 原生 macOS Soulseek 客户端",
+      pageDescription:
+        "基于 Swift 6 与 SwiftUI 构建的原生 macOS Soulseek 客户端，内置 vDSP 频谱图分析、Hover Freeze 悬停冻结、CDJ 安全 AIFF 导出，零遥测。",
+      navFeatures: "功能特性",
+      navInstall: "安装",
+      navGithub: "GitHub",
+      heroTitle: "原生 macOS Soulseek 客户端。",
+      heroSubtitle:
+        "采用 Swift 6 与 SwiftUI 原生开发，内置 vDSP 频谱图检测与 CDJ 安全 AIFF 转换。无 Qt、无 Electron、零遥测。",
+      downloadCta: "下载 macOS 版",
+      githubCta: "GitHub",
+      brewLabel: "通过 Homebrew 安装",
+      brewTag: "Universal · macOS 12+",
+      copy: "复制",
+      copied: "已复制！",
+      quarantineLabel: "首次启动（临时签名）：",
+      tabSearch: "搜索与 Hover Freeze",
+      tabSpectrogram: "vDSP 频谱图",
+      tabThemes: "主题与 Club Booth",
+      expand: "放大",
+      zoomHint: "点击预览图查看大图",
+      capSearch:
+        "多标签页搜索、Hover Freeze（鼠标悬停时列表自动暂停刷新）、无损优先排序与可折叠传输列表。",
+      capSpectrogram:
+        "一键调用 Accelerate vDSP 频谱图检测器，支持 DR14、True Peak dBTP、假无损识别与播放条拖动试听。",
+      capThemes:
+        "内置四套工作室主题——Editorial Light、Editorial Dark、低光 Club Booth 与 Classic 2003，并支持自定义 .seektheme 文件。",
+      featuresEyebrow: "专为 macOS 打造",
+      featuresTitle: "轻快专注，为音频资料库而生。",
+      featuresLead:
+        "所有核心功能均原生运行于 Apple 系统框架，无臃肿 WebView，无外部运行时依赖。",
+      f1Pill: "约 6.1 MB 通用版",
+      f1Title: "原生 Swift 6 / SwiftUI",
+      f1Desc:
+        "紧凑的 Universal Binary，同时原生支持 Apple Silicon 与 Intel（macOS 12+ Monterey）。纯 SwiftUI、AppKit、AVFoundation 与 Accelerate，无需 Rosetta 或 Electron。",
+      f2Pill: "Accelerate FFT",
+      f2Title: "内置 vDSP 频谱图",
+      f2Desc:
+        "在客户端内直接校验 FLAC 与 AIFF 音质完整性。即时识破有损转码与假无损，查看 DR14 / True Peak dBTP 并一键查找干净版本。",
+      f3Pill: "告别误点",
+      f3Title: "Hover Freeze 与快捷键",
+      f3Desc:
+        "鼠标悬停在搜索列表上时自动冻结刷新，避免点击瞬间条目跳动，并完整支持 macOS 原生键盘快捷键。",
+      f4Pill: "Pioneer CDJ / rekordbox",
+      f4Title: "CDJ 安全 AIFF 导出",
+      f4Desc:
+        "纯 Swift 将 FLAC、WAV、ALAC 与 M4A 转为可直接上机的 AIFF：44.1/48 kHz、16/24-bit PCM、基线 JPEG 封面、ID3v2.3 标签与 FAT32 安全文件名。",
+      f5Pill: "外置硬盘保护",
+      f5Title: "External Drive Guard",
+      f5Desc:
+        "监听外置 SSD/HDD 挂载与弹出事件，断开时自动冻结 ShareIndex 缓存，避免因临时显示 0 共享文件而被节点自动封禁。",
+      f6Pill: "纯本地运行",
+      f6Title: "零遥测",
+      f6Desc:
+        "无统计分析、无追踪器、无第三方服务器。网络请求仅连接 Soulseek 节点与用于可选 Sparkle 更新的 GitHub Releases，可用 Little Snitch 或 LuLu 验证。",
+      installEyebrow: "快速安装",
+      installTitle: "30 秒完成安装并启动。",
+      installLead:
+        "通过 Homebrew 一键安装，或直接从 GitHub Releases 下载 Universal ZIP。",
+      brewCardTitle: "Homebrew",
+      recommended: "推荐",
+      brewStep1: "从官方 tap 安装应用：",
+      brewStep2: "首次打开前移除 macOS 隔离属性：",
+      brewStep3: "随时更新到最新版本：",
+      zipCardTitle: "手动下载 ZIP",
+      zipCardBadge: "直接下载",
+      zipStep1Prefix: "从 GitHub Releases 下载并解压 ",
+      zipStep1Suffix: "。",
+      zipStep2: "将 Seek.app 拖入 /Applications 文件夹。",
+      zipStep3: "首次运行前执行一次去隔离命令：",
+      faqTitle: "Gatekeeper 与临时签名常见问题",
+      faqQ1: "为什么首次打开时 macOS 会弹出警告？",
+      faqA1:
+        "公测阶段版本采用临时（ad-hoc）签名，目前正在筹集每年 99 美元的 Apple Developer ID 费用。在启用 Apple 公证前，macOS Gatekeeper 会对网络下载的应用发出提示。",
+      faqQ2: "xattr 命令的作用是什么？",
+      faqA2:
+        "执行 <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> 仅会移除 Seek.app 的浏览器下载隔离标记。由于 Homebrew 5.0+ 移除了 <code>--no-quarantine</code> 参数，需手动执行一次该步骤。",
+      footerNote: "面向 macOS 12+ 的原生 Soulseek 客户端",
+      close: "关闭",
+      prev: "上一张",
+      next: "下一张",
+      versionTemplate: "{ver} · {size} Universal · macOS 12+",
+    },
+    ko: {
+      pageTitle: "Seek — macOS용 네이티브 Soulseek 클라이언트",
+      pageDescription:
+        "Swift 6와 SwiftUI로 제작된 macOS 네이티브 Soulseek 클라이언트. 내장 vDSP 스펙트로그램, Hover Freeze, CDJ 안전 AIFF 변환, 텔레메트리 제로.",
+      navFeatures: "기능",
+      navInstall: "설치",
+      navGithub: "GitHub",
+      heroTitle: "macOS용 네이티브 Soulseek 클라이언트.",
+      heroSubtitle:
+        "Swift 6와 SwiftUI로 제작되었으며 vDSP 스펙트로그램 분석기와 CDJ 안전 AIFF 내보내기를 내장했습니다. Qt·Electron 없음, 텔레메트리 제로.",
+      downloadCta: "macOS용 다운로드",
+      githubCta: "GitHub",
+      brewLabel: "Homebrew로 설치",
+      brewTag: "Universal · macOS 12+",
+      copy: "복사",
+      copied: "복사됨!",
+      quarantineLabel: "첫 실행 시 (ad-hoc 서명):",
+      tabSearch: "검색 및 Hover Freeze",
+      tabSpectrogram: "vDSP 스펙트로그램",
+      tabThemes: "테마 및 Club Booth",
+      expand: "확대",
+      zoomHint: "클릭하여 크게 보기",
+      capSearch:
+        "멀티 탭 검색, 커서 아래 목록을 멈추는 Hover Freeze, 무손실 우선 정렬 및 접이식 전송 관리.",
+      capSpectrogram:
+        "원클릭 Accelerate vDSP 스펙트로그램 분석기 — DR14, True Peak dBTP, 가짜 무손실 판별 및 구간 미리듣기 지원.",
+      capThemes:
+        "Editorial Light, Editorial Dark, 저조도 Club Booth, Classic 2003 기본 테마 4종과 사용자 지정 .seektheme 지원.",
+      featuresEyebrow: "macOS 네이티브 설계",
+      featuresTitle: "빠르고 간결하며, 오디오 라이브러리에 최적화되었습니다.",
+      featuresLead:
+        "모든 핵심 기능이 Apple 기본 프레임워크에서 네이티브로 동작합니다 — 무거운 웹뷰나 외부 런타임 의존성이 없습니다.",
+      f1Pill: "~6.1 MB Universal",
+      f1Title: "네이티브 Swift 6 / SwiftUI",
+      f1Desc:
+        "Apple Silicon과 Intel을 모두 지원하는 초경량 Universal Binary (macOS 12+ Monterey). 순수 SwiftUI, AppKit, AVFoundation, Accelerate 기반으로 Rosetta나 Electron이 필요 없습니다.",
+      f2Pill: "Accelerate FFT",
+      f2Title: "내장 vDSP 스펙트로그램",
+      f2Desc:
+        "클라이언트 안에서 FLAC·AIFF 음질을 즉시 검증하세요. DR14, True Peak dBTP 측정과 업컨버트 감지는 물론 원클릭으로 깨끗한 원본을 다시 검색할 수 있습니다.",
+      f3Pill: "오클릭 방지",
+      f3Title: "Hover Freeze 및 단축키",
+      f3Desc:
+        "검색 결과 위에 커서를 올리면 목록 업데이트가 자동으로 멈춰 클릭 직전에 행이 밀리지 않으며, 네이티브 macOS 키보드 단축키를 지원합니다.",
+      f4Pill: "Pioneer CDJ / rekordbox",
+      f4Title: "CDJ 안전 AIFF 내보내기",
+      f4Desc:
+        "FLAC, WAV, ALAC, M4A를 순수 Swift로 클럽용 AIFF로 변환: 44.1/48 kHz, 16/24-bit PCM, 베이스라인 JPEG 커버 아트, ID3v2.3 태그, FAT32 안전 파일명 지원.",
+      f5Pill: "외장 드라이브 보호",
+      f5Title: "External Drive Guard",
+      f5Desc:
+        "외장 SSD/HDD 연결 해제를 감지해 캐시된 ShareIndex를 동결하므로, 일시적으로 공유 파일 0개로 표시되어 자동 차단되는 일을 막아줍니다.",
+      f6Pill: "완전 로컬 실행",
+      f6Title: "제로 텔레메트리",
+      f6Desc:
+        "분석 도구, 트래커, 외부 서버가 전혀 없습니다. 모든 트래픽은 Soulseek 피어와 선택적 Sparkle 업데이트용 GitHub Releases로만 연결되며 Little Snitch나 LuLu로 확인할 수 있습니다.",
+      installEyebrow: "빠른 설치",
+      installTitle: "30초 만에 바로 시작하세요.",
+      installLead:
+        "Homebrew로 설치하거나 GitHub Releases에서 Universal ZIP을 직접 다운로드할 수 있습니다.",
+      brewCardTitle: "Homebrew",
+      recommended: "추천",
+      brewStep1: "공식 tap에서 cask 설치:",
+      brewStep2: "첫 실행 전 macOS 격리 속성 해제:",
+      brewStep3: "언제든 최신 버전으로 업데이트:",
+      zipCardTitle: "수동 ZIP 설치",
+      zipCardBadge: "직접 다운로드",
+      zipStep1Prefix: "GitHub Releases에서 ",
+      zipStep1Suffix: " 파일을 다운로드해 압축을 풉니다.",
+      zipStep2: "Seek.app을 /Applications 폴더로 드래그하세요.",
+      zipStep3: "격리 속성을 한 번만 해제하세요:",
+      faqTitle: "Gatekeeper 및 ad-hoc 서명 FAQ",
+      faqQ1: "처음 실행할 때 macOS 경고가 표시되는 이유는 무엇인가요?",
+      faqA1:
+        "퍼블릭 베타 기간 동안 Apple Developer ID(연 $99) 마련 전까지 ad-hoc 서명으로 배포됩니다. Apple 공증이 적용되기 전까지 인터넷에서 받은 앱에 Gatekeeper 경고가 표시됩니다.",
+      faqQ2: "xattr 명령어는 어떤 역할을 하나요?",
+      faqA2:
+        "<code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> 명령은 Seek.app의 다운로드 격리 플래그만 제거합니다. Homebrew 5.0+에서 <code>--no-quarantine</code> 옵션이 사라져 최초 1회 실행이 필요합니다.",
+      footerNote: "macOS 12+용 네이티브 Soulseek 클라이언트",
+      close: "닫기",
+      prev: "이전",
+      next: "다음",
+      versionTemplate: "{ver} · {size} Universal · macOS 12+",
+    },
+    th: {
+      pageTitle: "Seek — ไคลเอนต์ Soulseek แบบเนทีฟสำหรับ macOS",
+      pageDescription:
+        "ไคลเอนต์ Soulseek แบบเนทีฟด้วย Swift 6 และ SwiftUI สำหรับ macOS พร้อมสเปกโตรแกรม vDSP ในตัว, Hover Freeze, ส่งออก AIFF สำหรับ CDJ และไม่มีการเก็บข้อมูล",
+      navFeatures: "ฟีเจอร์",
+      navInstall: "การติดตั้ง",
+      navGithub: "GitHub",
+      heroTitle: "ไคลเอนต์ Soulseek แบบเนทีฟสำหรับ macOS",
+      heroSubtitle:
+        "สร้างด้วย Swift 6 และ SwiftUI พร้อมตัววิเคราะห์สเปกโตรแกรม vDSP ในตัวและการแปลง AIFF สำหรับ CDJ ไม่มี Qt ไม่มี Electron และไม่มี Telemetry",
+      downloadCta: "ดาวน์โหลดสำหรับ macOS",
+      githubCta: "GitHub",
+      brewLabel: "ติดตั้งผ่าน Homebrew",
+      brewTag: "Universal · macOS 12+",
+      copy: "คัดลอก",
+      copied: "คัดลอกแล้ว!",
+      quarantineLabel: "เปิดครั้งแรก (เซ็นแบบ ad-hoc):",
+      tabSearch: "ค้นหาและ Hover Freeze",
+      tabSpectrogram: "สเปกโตรแกรม vDSP",
+      tabThemes: "ธีมและ Club Booth",
+      expand: "ขยายใหญ่",
+      zoomHint: "คลิกที่ภาพเพื่อขยาย",
+      capSearch:
+        "ค้นหาหลายแท็บพร้อม Hover Freeze (หยุดรายการเมื่อเมาส์ชี้) จัดลำดับ Lossless ก่อน และพับเก็บรายการดาวน์โหลดได้",
+      capSpectrogram:
+        "ตรวจสเปกโตรแกรมด้วย Accelerate vDSP ในคลิกเดียว แสดงค่า DR14, True Peak dBTP จับไฟล์แปลงปลอม พร้อมเลื่อนฟังตัวอย่างได้ทันที",
+      capThemes:
+        "4 ธีมสตูดิโอในตัว — Editorial Light, Editorial Dark, Club Booth สำหรับที่มืด และ Classic 2003 — พร้อมรองรับไฟล์ .seektheme",
+      featuresEyebrow: "สร้างมาเพื่อ macOS",
+      featuresTitle: "รวดเร็ว เบาเครื่อง และออกแบบเพื่อคลังเพลงคุณภาพสูง",
+      featuresLead:
+        "ทุกฟีเจอร์หลักทำงานแบบเนทีฟบนเฟรมเวิร์กของ Apple ไม่มี Webview ที่หนักเครื่องและไม่ต้องลงรันไทม์เสริม",
+      f1Pill: "~6.1 MB Universal",
+      f1Title: "เนทีฟ Swift 6 / SwiftUI",
+      f1Desc:
+        "ไฟล์ Universal Binary ขนาดกะทัดรัด รองรับทั้ง Apple Silicon และ Intel (macOS 12+ Monterey) ใช้ SwiftUI, AppKit, AVFoundation และ Accelerate ล้วน ไม่พึ่ง Rosetta หรือ Electron",
+      f2Pill: "Accelerate FFT",
+      f2Title: "สเปกโตรแกรม vDSP ในตัว",
+      f2Desc:
+        "ตรวจสอบคุณภาพไฟล์ FLAC และ AIFF ได้ทันทีในแอป จับไฟล์ทรานส์โค้ดหรืออัปคอนเวิร์ตพร้อมค่า DR14, True Peak dBTP และค้นหาไฟล์สะอาดได้ในคลิกเดียว",
+      f3Pill: "ไม่พลาดคลิก",
+      f3Title: "Hover Freeze และคีย์ลัด",
+      f3Desc:
+        "รายการค้นหาจะหยุดนิ่งอัตโนมัติเมื่อเลื่อนเมาส์วางบนรายการ เพื่อไม่ให้แถวขยับหนีตอนคลิก พร้อมคีย์ลัดมาตรฐานของ macOS",
+      f4Pill: "Pioneer CDJ / rekordbox",
+      f4Title: "ส่งออก AIFF ปลอดภัยสำหรับ CDJ",
+      f4Desc:
+        "แปลง FLAC, WAV, ALAC และ M4A เป็น AIFF พร้อมเปิดในคลับด้วย Swift ล้วน: 44.1/48 kHz, 16/24-bit PCM, ปก JPEG แบบ baseline, แท็ก ID3v2.3 และชื่อไฟล์ปลอดภัยสำหรับ FAT32",
+      f5Pill: "ป้องกันไดรฟ์ภายนอก",
+      f5Title: "External Drive Guard",
+      f5Desc:
+        "ตรวจจับการถอด SSD/HDD ภายนอกและแช่แข็งแคช ShareIndex ทันที เพื่อไม่ให้เพียร์แบนอัตโนมัติจากการเห็นว่าคุณแชร์ 0 ไฟล์ชั่วคราว",
+      f6Pill: "ทำงานเฉพาะในเครื่อง",
+      f6Title: "ไม่มี Telemetry",
+      f6Desc:
+        "ไม่มีระบบวิเคราะห์ ไม่มีตัวติดตาม และไม่มีเซิร์ฟเวอร์ภายนอก การเชื่อมต่อส่งตรงไปยังเครือข่าย Soulseek และ GitHub Releases สำหรับอัปเดต Sparkle เท่านั้น ตรวจสอบได้ด้วย Little Snitch หรือ LuLu",
+      installEyebrow: "ติดตั้งรวดเร็ว",
+      installTitle: "พร้อมใช้งานใน 30 วินาที",
+      installLead:
+        "ติดตั้งผ่าน Homebrew หรือดาวน์โหลดไฟล์ Universal ZIP โดยตรงจาก GitHub Releases",
+      brewCardTitle: "Homebrew",
+      recommended: "แนะนำ",
+      brewStep1: "ติดตั้ง cask จาก tap ทางการ:",
+      brewStep2: "ปลดสถานะ quarantine ของ macOS ก่อนเปิดครั้งแรก:",
+      brewStep3: "อัปเดตเป็นเวอร์ชันใหม่ได้ทุกเมื่อ:",
+      zipCardTitle: "ติดตั้งจาก ZIP",
+      zipCardBadge: "ดาวน์โหลดตรง",
+      zipStep1Prefix: "ดาวน์โหลดและแตกไฟล์ ",
+      zipStep1Suffix: " จาก GitHub Releases",
+      zipStep2: "ลาก Seek.app ไปวางในโฟลเดอร์ /Applications",
+      zipStep3: "ลบแฟล็ก quarantine เพียงครั้งเดียว:",
+      faqTitle: "คำถามพบบ่อยเกี่ยวกับ Gatekeeper และการเซ็น ad-hoc",
+      faqQ1: "ทำไม macOS จึงแสดงคำเตือนเมื่อเปิดใช้งานครั้งแรก?",
+      faqA1:
+        "ช่วง Public Beta แอปใช้การเซ็นแบบ ad-hoc ระหว่างระดมทุนสำหรับ Apple Developer ID ($99/ปี) จนกว่าจะเปิดใช้ Apple Notarization ระบบ Gatekeeper จะแจ้งเตือนแอปที่ดาวน์โหลดจากอินเทอร์เน็ต",
+      faqQ2: "คำสั่ง xattr ทำหน้าที่อะไร?",
+      faqA2:
+        "คำสั่ง <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> จะลบเฉพาะแฟล็ก quarantine จากการดาวน์โหลดออกจาก Seek.app เนื่องจาก Homebrew 5.0+ ตัดแฟล็ก <code>--no-quarantine</code> ออกแล้ว จึงใช้ขั้นตอนนี้แทนเพียงครั้งเดียว",
+      footerNote: "ไคลเอนต์ Soulseek แบบเนทีฟสำหรับ macOS 12+",
+      close: "ปิด",
+      prev: "ก่อนหน้า",
+      next: "ถัดไป",
+      versionTemplate: "{ver} · {size} Universal · macOS 12+",
+    },
   };
 
   const SLIDES = [
@@ -228,22 +1085,27 @@
     },
   };
 
+  function isSupportedLang(code) {
+    return typeof code === "string" && Object.prototype.hasOwnProperty.call(I18N, code);
+  }
+
   function resolveInitialLang() {
     const params = new URLSearchParams(window.location.search);
-    const queryLang = params.get("lang");
-    if (queryLang === "ru" || queryLang === "en") return queryLang;
+    const queryLang = params.get("lang")?.toLowerCase();
+    if (isSupportedLang(queryLang)) return queryLang;
 
-    // Dedicated /ru/ or /en/ paths always honor their route language first.
-    if (pageDefaultLang === "ru" || window.location.pathname.includes("/ru/")) {
-      return "ru";
+    // Dedicated /<code>/ paths always honor their route language first.
+    const pathMatch = window.location.pathname.match(/\/([a-z]{2})(?:\/index\.html|\/)?$/i);
+    if (pathMatch && isSupportedLang(pathMatch[1].toLowerCase())) {
+      return pathMatch[1].toLowerCase();
     }
-    if (window.location.pathname.includes("/en/")) {
-      return "en";
+    if (isSupportedLang(pageDefaultLang) && pageDefaultLang !== "en") {
+      return pageDefaultLang;
     }
 
     try {
       const saved = window.localStorage.getItem(STORAGE_LANG_KEY);
-      if (saved === "ru" || saved === "en") return saved;
+      if (isSupportedLang(saved)) return saved;
     } catch (_) {
       // Ignore storage access restrictions
     }
@@ -305,12 +1167,29 @@
     }
   }
 
+  function closeLangMenu() {
+    const toggle = document.getElementById("lang-toggle");
+    const menu = document.getElementById("lang-menu");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+    if (menu) menu.classList.remove("open");
+  }
+
+  function toggleLangMenu() {
+    const toggle = document.getElementById("lang-toggle");
+    const menu = document.getElementById("lang-menu");
+    if (!toggle || !menu) return;
+    const willOpen = !menu.classList.contains("open");
+    toggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    menu.classList.toggle("open", willOpen);
+  }
+
   function applyLanguage(lang, persist = true) {
-    const normalized = lang === "ru" ? "ru" : "en";
+    const normalized = isSupportedLang(lang) ? lang : "en";
     state.lang = normalized;
     const dict = I18N[normalized];
+    const meta = LANG_MAP[normalized] || LANG_MAP.en;
 
-    root.lang = normalized;
+    root.lang = meta.htmlLang;
     document.title = dict.pageTitle;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", dict.pageDescription);
@@ -329,9 +1208,13 @@
       }
     });
 
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
+    const currentLabel = document.getElementById("lang-current");
+    if (currentLabel) currentLabel.textContent = meta.short;
+
+    document.querySelectorAll(".lang-option").forEach((btn) => {
       const isMatch = btn.getAttribute("data-lang") === normalized;
-      btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+      btn.setAttribute("aria-checked", isMatch ? "true" : "false");
+      btn.classList.toggle("active", isMatch);
     });
 
     applyReleaseToDOM();
@@ -505,11 +1388,28 @@
   }
 
   function bindEvents() {
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
+    const langToggle = document.getElementById("lang-toggle");
+    const langPicker = document.getElementById("lang-picker");
+
+    if (langToggle) {
+      langToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleLangMenu();
+      });
+    }
+
+    document.querySelectorAll(".lang-option").forEach((btn) => {
       btn.addEventListener("click", () => {
         const targetLang = btn.getAttribute("data-lang");
         if (targetLang) applyLanguage(targetLang, true);
+        closeLangMenu();
       });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (langPicker && !langPicker.contains(e.target)) {
+        closeLangMenu();
+      }
     });
 
     document.querySelectorAll("[data-copy]").forEach((btn) => {
@@ -554,6 +1454,9 @@
     if (lbNext) lbNext.addEventListener("click", () => applySlide(state.slideIndex + 1));
 
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeLangMenu();
+      }
       const isOpen = lb && lb.classList.contains("open");
       if (!isOpen) return;
       if (e.key === "Escape") closeLightbox();
