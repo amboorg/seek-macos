@@ -579,10 +579,11 @@ html:lang(th) body {
 
 .window-bar {
   height: 40px;
-  padding: 0 16px;
+  padding: 0 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   background: rgba(255, 255, 255, 0.025);
   border-bottom: 1px solid var(--border);
 }
@@ -591,6 +592,7 @@ html:lang(th) body {
   display: flex;
   align-items: center;
   gap: 7px;
+  flex-shrink: 0;
 }
 
 .traffic-lights span {
@@ -608,12 +610,17 @@ html:lang(th) body {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--ink-tertiary);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .expand-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  flex-shrink: 0;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.03);
   border-radius: 7px;
@@ -636,14 +643,15 @@ html:lang(th) body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 0;
+  overflow: hidden;
 }
 
 .showcase-stage img {
   width: 100%;
-  max-height: 640px;
-  object-fit: contain;
-  border-radius: 10px;
+  height: auto;
+  display: block;
+  border-radius: 0;
   transition: opacity 0.2s ease, transform 0.25s ease;
 }
 
@@ -1079,8 +1087,8 @@ kbd {
     padding: 20px 0 56px;
   }
 
-  .showcase-stage {
-    padding: 10px;
+  .showcase-stage img {
+    max-height: none;
   }
 
   .showcase-caption-bar {
