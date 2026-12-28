@@ -21,6 +21,8 @@
   const LANGUAGES = [
     { code: "en", htmlLang: "en", ogLocale: "en_US", short: "EN", native: "English" },
     { code: "ru", htmlLang: "ru", ogLocale: "ru_RU", short: "RU", native: "Русский" },
+    { code: "uk", htmlLang: "uk", ogLocale: "uk_UA", short: "UK", native: "Українська" },
+    { code: "be", htmlLang: "be", ogLocale: "be_BY", short: "BE", native: "Беларуская" },
     { code: "de", htmlLang: "de", ogLocale: "de_DE", short: "DE", native: "Deutsch" },
     { code: "fr", htmlLang: "fr", ogLocale: "fr_FR", short: "FR", native: "Français" },
     { code: "es", htmlLang: "es", ogLocale: "es_ES", short: "ES", native: "Español" },
@@ -206,6 +208,174 @@
       close: "Закрыть",
       prev: "Назад",
       next: "Вперёд",
+      versionTemplate: "{ver} · {size} Universal · macOS 12+",
+    },
+    uk: {
+      pageTitle: "Seek — Нативний Soulseek-клієнт для macOS",
+      pageDescription:
+        "Нативний Soulseek-клієнт на Swift 6 і SwiftUI для macOS: вбудована vDSP-спектрограма, Hover Freeze, експорт AIFF під CDJ і жодної телеметрії.",
+      navFeatures: "Можливості",
+      navInstall: "Встановлення",
+      navGithub: "GitHub",
+      heroTitle: "Нативний Soulseek-клієнт для macOS.",
+      heroSubtitle:
+        "Написаний на Swift 6 і SwiftUI з вбудованою vDSP-спектрограмою та експортом AIFF під CDJ. Без Qt, без Electron і без телеметрії.",
+      downloadCta: "Завантажити для macOS",
+      githubCta: "GitHub",
+      brewLabel: "Встановлення через Homebrew",
+      brewTag: "Universal · macOS 12+",
+      copy: "Копіювати",
+      copied: "Скопійовано!",
+      quarantineLabel: "Перший запуск (ad-hoc підпис):",
+      tabSearch: "Пошук і Hover Freeze",
+      tabSpectrogram: "vDSP-спектрограма",
+      tabThemes: "Теми і Club Booth",
+      expand: "Збільшити",
+      zoomHint: "Натисніть на скриншот, щоб збільшити",
+      capSearch:
+        "Багатовкладковий пошук із Hover Freeze (список завмирає під курсором), пріоритетом Lossless і згортаними завантаженнями.",
+      capSpectrogram:
+        "Вбудований інспектор спектрограми на Accelerate vDSP: перевірка DR14, True Peak dBTP, виявлення апконвертів і прослуховування.",
+      capThemes:
+        "Чотири вбудовані студійні теми — Editorial Light, Editorial Dark, приглушений Club Booth і Classic 2003 — плюс власні файли .seektheme.",
+      featuresEyebrow: "Створено для macOS",
+      featuresTitle: "Швидкий, легкий і заточений під аудіотеку.",
+      featuresLead:
+        "Усі ключові функції працюють напряму на системних фреймворках Apple — без важких веб-рушіїв і сторонніх залежностей.",
+      f1Pill: "~6.1 MB Universal",
+      f1Title: "Нативний Swift 6 / SwiftUI",
+      f1Desc:
+        "Компактний Universal Binary для Apple Silicon та Intel (macOS 12+ Monterey). Чистий SwiftUI, AppKit, AVFoundation і Accelerate без Electron і Rosetta.",
+      f2Pill: "Accelerate FFT",
+      f2Title: "Вбудована vDSP-спектрограма",
+      f2Desc:
+        "Миттєва перевірка якості FLAC/AIFF і відлов апконвертів прямо всередині клієнта. Вимір DR14, True Peak dBTP і пошук чистої копії в один клік.",
+      f3Pill: "Без промахів",
+      f3Title: "Hover Freeze і шорткати",
+      f3Desc:
+        "Список результатів автоматично завмирає під курсором, щоб рядки не стрибали під час кліку, плюс повна підтримка нативних шорткатів macOS.",
+      f4Pill: "Pioneer CDJ / rekordbox",
+      f4Title: "CDJ-Safe AIFF Export",
+      f4Desc:
+        "Безпечна конвертація FLAC, WAV, ALAC і M4A у клубний AIFF без ffmpeg: 44.1/48 kHz, 16/24-bit PCM, обкладинки baseline JPEG, теги ID3v2.3 і назви під FAT32.",
+      f5Pill: "Захист дисків",
+      f5Title: "External Drive Guard",
+      f5Desc:
+        "Стежить за відключенням зовнішніх SSD/HDD і заморожує кеш ShareIndex, щоб піри не банили вас за тимчасові 0 розшарених файлів.",
+      f6Pill: "Без трекерів",
+      f6Title: "Zero Telemetry",
+      f6Desc:
+        "Жодної аналітики, телеметрії чи стороннього сміття. Трафік іде лише в мережу Soulseek і на GitHub Releases для оновлень Sparkle — перевіряється в Little Snitch або LuLu.",
+      installEyebrow: "Швидке встановлення",
+      installTitle: "Готовий до роботи за 30 секунд.",
+      installLead:
+        "Встановіть через Homebrew або завантажте готовий Universal ZIP із GitHub Releases.",
+      brewCardTitle: "Homebrew",
+      recommended: "Рекомендовано",
+      brewStep1: "Встановіть застосунок з офіційного tap:",
+      brewStep2: "Зніміть карантин macOS перед першим запуском:",
+      brewStep3: "Оновлення до нових версій однією командою:",
+      zipCardTitle: "Ручний ZIP",
+      zipCardBadge: "Пряме посилання",
+      zipStep1Prefix: "Завантажте та розпакуйте ",
+      zipStep1Suffix: " із GitHub Releases.",
+      zipStep2: "Перетягніть Seek.app у папку /Applications.",
+      zipStep3: "Одноразово зніміть атрибут карантину:",
+      faqTitle: "Питання про Gatekeeper і ad-hoc підпис",
+      faqQ1: "Чому macOS показує попередження під час першого запуску?",
+      faqA1:
+        "На етапі Public Beta збірки підписані ad-hoc, поки триває збір на Apple Developer ID ($99/рік). До ввімкнення Apple Notarization система Gatekeeper попереджає про застосунки з інтернету.",
+      faqQ2: "Що робить команда xattr?",
+      faqA2:
+        "Команда <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> знімає лише мітку карантину завантаження з Seek.app. У Homebrew 5.0+ прапорець <code>--no-quarantine</code> прибрали, тому цей крок потрібен один раз.",
+      footerNote: "Нативний Soulseek-клієнт для macOS 12+",
+      close: "Закрити",
+      prev: "Назад",
+      next: "Далі",
+      versionTemplate: "{ver} · {size} Universal · macOS 12+",
+    },
+    be: {
+      pageTitle: "Seek — Натыўны Soulseek-кліент для macOS",
+      pageDescription:
+        "Натыўны Soulseek-кліент на Swift 6 і SwiftUI для macOS: убудаваная vDSP-спектраграма, Hover Freeze, экспарт AIFF пад CDJ і ніякай тэлеметрыі.",
+      navFeatures: "Магчымасці",
+      navInstall: "Усталёўка",
+      navGithub: "GitHub",
+      heroTitle: "Натыўны Soulseek-кліент для macOS.",
+      heroSubtitle:
+        "Напісаны на Swift 6 і SwiftUI з убудаванай vDSP-спектраграмай і экспартам AIFF пад CDJ. Без Qt, без Electron і без тэлеметрыі.",
+      downloadCta: "Спампаваць для macOS",
+      githubCta: "GitHub",
+      brewLabel: "Усталёўка праз Homebrew",
+      brewTag: "Universal · macOS 12+",
+      copy: "Капіяваць",
+      copied: "Скапіявана!",
+      quarantineLabel: "Першы запуск (ad-hoc подпіс):",
+      tabSearch: "Пошук і Hover Freeze",
+      tabSpectrogram: "vDSP-спектраграма",
+      tabThemes: "Тэмы і Club Booth",
+      expand: "Павялічыць",
+      zoomHint: "Націсніце на скрыншот, каб павялічыць",
+      capSearch:
+        "Шматукладкавы пошук з Hover Freeze (спіс замірае пад курсорам), прыярытэтам Lossless і згортваемымі загрузкамі.",
+      capSpectrogram:
+        "Убудаваны інспектар спектраграмы на Accelerate vDSP: праверка DR14, True Peak dBTP, выяўленне апканвертаў і праслухоўванне.",
+      capThemes:
+        "Чатыры ўбудаваныя студыйныя тэмы — Editorial Light, Editorial Dark, прыглушаны Club Booth і Classic 2003 — плюс уласныя файлы .seektheme.",
+      featuresEyebrow: "Створана для macOS",
+      featuresTitle: "Хуткі, лёгкі і заточаны пад аўдыятэку.",
+      featuresLead:
+        "Усе ключавыя функцыі працуюць наўпрост на сістэмных фрэймворках Apple — без цяжкіх вэб-рухавікоў і лішніх залежнасцяў.",
+      f1Pill: "~6.1 MB Universal",
+      f1Title: "Натыўны Swift 6 / SwiftUI",
+      f1Desc:
+        "Кампактны Universal Binary для Apple Silicon і Intel (macOS 12+ Monterey). Чысты SwiftUI, AppKit, AVFoundation і Accelerate без Electron і Rosetta.",
+      f2Pill: "Accelerate FFT",
+      f2Title: "Убудаваная vDSP-спектраграма",
+      f2Desc:
+        "Імгненная праверка якасці FLAC/AIFF і адлоў апканвертаў проста ўнутры кліента. Замер DR14, True Peak dBTP і пошук чыстай копіі ў адзін клік.",
+      f3Pill: "Без промахаў",
+      f3Title: "Hover Freeze і шорткаты",
+      f3Desc:
+        "Спіс вынікаў аўтаматычна замірае пад курсорам, каб радкі не скакалі пры кліку, плюс поўная падтрымка натыўных шорткатаў macOS.",
+      f4Pill: "Pioneer CDJ / rekordbox",
+      f4Title: "CDJ-Safe AIFF Export",
+      f4Desc:
+        "Бяспечная канвертацыя FLAC, WAV, ALAC і M4A у клубны AIFF без ffmpeg: 44.1/48 kHz, 16/24-bit PCM, вокладкі baseline JPEG, тэгі ID3v2.3 і назвы пад FAT32.",
+      f5Pill: "Абарона дыскаў",
+      f5Title: "External Drive Guard",
+      f5Desc:
+        "Адсочвае адключэнне знешніх SSD/HDD і замарожвае кэш ShareIndex, каб піры не банілі вас за часовыя 0 расшараных файлаў.",
+      f6Pill: "Без трэкераў",
+      f6Title: "Zero Telemetry",
+      f6Desc:
+        "Ніякай аналітыкі, тэлеметрыі і старонняга смецця. Трафік ідзе толькі ў сетку Soulseek і на GitHub Releases для абнаўленняў Sparkle — правяраецца ў Little Snitch або LuLu.",
+      installEyebrow: "Хуткая ўсталёўка",
+      installTitle: "Гатовы да працы за 30 секунд.",
+      installLead:
+        "Усталюйце праз Homebrew або спампуйце гатовы Universal ZIP з GitHub Releases.",
+      brewCardTitle: "Homebrew",
+      recommended: "Рэкамендуецца",
+      brewStep1: "Усталюйце праграму з афіцыйнага tap:",
+      brewStep2: "Зніміце каранцін macOS перад першым запускам:",
+      brewStep3: "Абнаўленне да новых версій адной камандай:",
+      zipCardTitle: "Ручны ZIP",
+      zipCardBadge: "Прамая спасылка",
+      zipStep1Prefix: "Спампуйце і распакуйце ",
+      zipStep1Suffix: " з GitHub Releases.",
+      zipStep2: "Перацягніце Seek.app у папку /Applications.",
+      zipStep3: "Аднаразова зніміце атрыбут каранціну:",
+      faqTitle: "Пытанні пра Gatekeeper і ad-hoc подпіс",
+      faqQ1: "Чаму macOS паказвае папярэджанне пры першым запуску?",
+      faqA1:
+        "На этапе Public Beta зборкі падпісаны ad-hoc, пакуль ідзе збор на Apple Developer ID ($99/год). Да ўключэння Apple Notarization сістэма Gatekeeper папярэджвае пра праграмы з інтэрнэту.",
+      faqQ2: "Што робіць каманда xattr?",
+      faqA2:
+        "Каманда <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> здымае толькі метку каранціну загрузкі з Seek.app. У Homebrew 5.0+ сцяг <code>--no-quarantine</code> прыбралі, таму гэты крок патрэбны адзін раз.",
+      footerNote: "Натыўны Soulseek-кліент для macOS 12+",
+      close: "Закрыць",
+      prev: "Назад",
+      next: "Далей",
       versionTemplate: "{ver} · {size} Universal · macOS 12+",
     },
     de: {
