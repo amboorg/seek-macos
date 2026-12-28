@@ -21,19 +21,26 @@
 
 ## Installation
 
-### Option 1: Homebrew (Recommended)
+### Install via Homebrew
+
 ```bash
-brew tap amboorg/tap
-brew install --cask seek
-xattr -cr /Applications/Seek.app
+brew install --cask --no-quarantine amboorg/tap/seek
 ```
 
-### Option 2: Manual ZIP
-1. Download and unzip **`Seek-1.1.10-universal.zip`** (**6.2 MB**, **13 MB** installed) from [GitHub Releases](https://github.com/amboorg/seek-macos/releases/latest).
+To update later:
+
+```bash
+brew update && brew upgrade --cask seek
+```
+
+> If you install without `--no-quarantine` and macOS shows a Gatekeeper warning on first launch, run `xattr -dr com.apple.quarantine /Applications/Seek.app`.
+
+### Manual ZIP
+1. Download and unzip **`Seek-1.1.11-universal.zip`** from [GitHub Releases](https://github.com/amboorg/seek-macos/releases/latest).
 2. Drag **Seek.app** into **`/Applications`**.
 3. Remove the macOS quarantine attribute (required until Apple Notarization is funded):
 ```bash
-xattr -cr /Applications/Seek.app
+xattr -dr com.apple.quarantine /Applications/Seek.app
 ```
 
 ## Specs
