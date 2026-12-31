@@ -1,5 +1,7 @@
 # Seek for macOS
 
+[![Support on Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/amboorg)
+
 **Native Swift 6 / SwiftUI Soulseek client for macOS — no Electron, no GTK, no Rosetta.**
 
 ![macOS 12.0+ Monterey](https://img.shields.io/badge/macOS-12.0%2B%20Monterey-272727?style=flat-square)
@@ -76,6 +78,10 @@ Seek is free to use during Public Beta. Every voluntary contribution goes direct
 
 ## Feedback & Bug Reports
 Please open an issue in [Issues](https://github.com/amboorg/seek-macos/issues) and attach a sanitized diagnostic bundle (**Help → Export Diagnostic Report…**) if reporting a crash or connectivity issue.
+
+## amboorg Audio Toolkit
+
+- [**TagCraft**](https://github.com/amboorg/TagCraft): *Release-first audio metadata tagger & artwork editor for macOS & Windows*
 
 ## Legal Disclaimer
 Seek is a neutral peer-to-peer protocol client and local audio analysis utility. Users are solely responsible for complying with all applicable copyright laws and terms of service in their jurisdiction. The Tracklist & Wishlist Importer processes only plain text metadata (`Artist – Title`) from local files (M3U, M3U8, CSV, TSV, TXT) or standard public metadata pages to create local search queries.
