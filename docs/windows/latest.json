@@ -1,0 +1,11 @@
+{
+  "platforms": {
+    "windows-x86_64": {
+      "url": "https://github.com/amboorg/seek-macos/releases/download/windows-v0.1.1/Seek_0.1.1_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVScTNPRHo2Qnpzb2xXbkhseDVOd0R3ZXlkaXFlaEZZTVMyVUhiYlk5ejVQRlFzbTM3Q2dTdmJiV3ZVaHljckhsdllicC9LM1p2bzdwcEtPR0dGL2I1dVFTSTNVZkJQbGdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzI1NzIxCWZpbGU6U2Vla18wLjEuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4xLjEKMUg5YnZRQmIydUQ1WWZvN3FsVDFXeU1WVWNrRlZXanJXd3ByMDdrTUo2Vi92M0grQ2ZzSXlhSEpleDhJc3lsVmpmK3IxOWViT0QxTFBwTWZsTUtvREE9PQo="
+    }
+  },
+  "version": "0.1.1",
+  "pub_date": "2026-12-31T14:02:02Z",
+  "page": "https://github.com/amboorg/seek-macos/releases/tag/windows-v0.1.1"
+}
