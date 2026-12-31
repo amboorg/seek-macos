@@ -46,6 +46,10 @@ brew update && brew upgrade --cask seek
 xattr -dr com.apple.quarantine /Applications/Seek.app
 ```
 
+## Windows
+
+A Windows version of Seek is in development. There is no public download yet, and like the macOS app its source code is closed. Releases will be announced on this page.
+
 ## Specs
 - **Compatibility:** Universal Binary (**Apple Silicon `arm64` + Intel `x86_64`**) · **macOS 12.0+ Monterey**
 - **Footprint:** **6.2 MB** ZIP (`6,517,863` bytes) · **13 MB** installed `.app` (native Swift 6, SwiftUI, AppKit, AVFoundation, Accelerate — zero Electron, zero GTK, zero Rosetta)

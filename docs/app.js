@@ -120,6 +120,7 @@
       faqQ2: "What does the xattr command do?",
       faqA2:
         "Running <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> removes only the browser download quarantine flag from Seek.app. Homebrew 5.0+ removed <code>--no-quarantine</code>, so this one-time step replaces it.",
+      windowsNote: "A Windows version of Seek is in development. There is no download yet.",
       footerNote: "Native Soulseek client for macOS 12+",
       close: "Close",
       prev: "Prev",
@@ -204,6 +205,7 @@
       faqQ2: "Что делает команда xattr?",
       faqA2:
         "Команда <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> снимает только метку карантина загрузки с Seek.app. В Homebrew 5.0+ флаг <code>--no-quarantine</code> убрали, поэтому этот шаг нужен один раз.",
+      windowsNote: "Версия Seek для Windows в разработке. Скачать её пока нельзя.",
       footerNote: "Нативный Soulseek-клиент для macOS 12+",
       close: "Закрыть",
       prev: "Назад",
@@ -288,6 +290,7 @@
       faqQ2: "Що робить команда xattr?",
       faqA2:
         "Команда <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> знімає лише мітку карантину завантаження з Seek.app. У Homebrew 5.0+ прапорець <code>--no-quarantine</code> прибрали, тому цей крок потрібен один раз.",
+      windowsNote: "Версія Seek для Windows у розробці. Завантажити її поки не можна.",
       footerNote: "Нативний Soulseek-клієнт для macOS 12+",
       close: "Закрити",
       prev: "Назад",
@@ -372,6 +375,7 @@
       faqQ2: "Што робіць каманда xattr?",
       faqA2:
         "Каманда <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> здымае толькі метку каранціну загрузкі з Seek.app. У Homebrew 5.0+ сцяг <code>--no-quarantine</code> прыбралі, таму гэты крок патрэбны адзін раз.",
+      windowsNote: "Версія Seek для Windows у распрацоўцы. Спампаваць яе пакуль нельга.",
       footerNote: "Натыўны Soulseek-кліент для macOS 12+",
       close: "Закрыць",
       prev: "Назад",
@@ -456,6 +460,7 @@
       faqQ2: "Was bewirkt der xattr-Befehl?",
       faqA2:
         "<code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> entfernt lediglich die Download-Quarantäne-Markierung von Seek.app. Da Homebrew 5.0+ <code>--no-quarantine</code> entfernt hat, ersetzt dieser einmalige Schritt das Flag.",
+      windowsNote: "Eine Windows-Version von Seek ist in Entwicklung. Noch gibt es keinen Download.",
       footerNote: "Nativer Soulseek-Client für macOS 12+",
       close: "Schließen",
       prev: "Zurück",
@@ -540,6 +545,7 @@
       faqQ2: "Que fait la commande xattr ?",
       faqA2:
         "La commande <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> retire uniquement le drapeau de quarantaine de Seek.app. Homebrew 5.0+ ayant retiré <code>--no-quarantine</code>, cette étape unique le remplace.",
+      windowsNote: "Une version Windows de Seek est en cours de développement. Aucun téléchargement pour le moment.",
       footerNote: "Client Soulseek natif pour macOS 12+",
       close: "Fermer",
       prev: "Préc.",
@@ -624,6 +630,7 @@
       faqQ2: "¿Qué hace el comando xattr?",
       faqA2:
         "Ejecutar <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> elimina únicamente la marca de cuarentena de descarga de Seek.app. Homebrew 5.0+ eliminó <code>--no-quarantine</code>, así que este paso único lo sustituye.",
+      windowsNote: "Hay una versión de Seek para Windows en desarrollo. Todavía no se puede descargar.",
       footerNote: "Cliente Soulseek nativo para macOS 12+",
       close: "Cerrar",
       prev: "Anterior",
@@ -708,6 +715,7 @@
       faqQ2: "Cosa fa il comando xattr?",
       faqA2:
         "<code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> rimuove solo il flag di quarantena del download da Seek.app. Homebrew 5.0+ ha rimosso <code>--no-quarantine</code>, quindi questo passaggio unico lo sostituisce.",
+      windowsNote: "Una versione di Seek per Windows è in sviluppo. Non è ancora scaricabile.",
       footerNote: "Client Soulseek nativo per macOS 12+",
       close: "Chiudi",
       prev: "Prec.",
@@ -792,6 +800,7 @@
       faqQ2: "O que faz o comando xattr?",
       faqA2:
         "Rodar <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> remove apenas a marca de quarentena do download em Seek.app. O Homebrew 5.0+ removeu <code>--no-quarantine</code>, então este passo único o substitui.",
+      windowsNote: "Uma versão do Seek para Windows está em desenvolvimento. Ainda não há download.",
       footerNote: "Cliente Soulseek nativo para macOS 12+",
       close: "Fechar",
       prev: "Anterior",
@@ -876,6 +885,7 @@
       faqQ2: "Co robi polecenie xattr?",
       faqA2:
         "Polecenie <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> usuwa wyłącznie znacznik kwarantanny pobierania z Seek.app. Homebrew 5.0+ usunął flagę <code>--no-quarantine</code>, więc ten jednorazowy krok ją zastępuje.",
+      windowsNote: "Wersja Seek dla Windows jest w przygotowaniu. Nie można jej jeszcze pobrać.",
       footerNote: "Natywny klient Soulseek dla macOS 12+",
       close: "Zamknij",
       prev: "Wstecz",
@@ -960,6 +970,7 @@
       faqQ2: "xattrコマンドは何を行いますか？",
       faqA2:
         "<code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> はSeek.appに付与されたダウンロード検疫フラグのみを削除します。Homebrew 5.0以降で <code>--no-quarantine</code> が廃止されたため、初回のみこのコマンドが必要です。",
+      windowsNote: "Windows版のSeekは開発中です。ダウンロードはまだできません。",
       footerNote: "macOS 12+向けネイティブSoulseekクライアント",
       close: "閉じる",
       prev: "前へ",
@@ -1044,6 +1055,7 @@
       faqQ2: "xattr 命令的作用是什么？",
       faqA2:
         "执行 <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> 仅会移除 Seek.app 的浏览器下载隔离标记。由于 Homebrew 5.0+ 移除了 <code>--no-quarantine</code> 参数，需手动执行一次该步骤。",
+      windowsNote: "Seek 的 Windows 版本正在开发中，目前尚不提供下载。",
       footerNote: "面向 macOS 12+ 的原生 Soulseek 客户端",
       close: "关闭",
       prev: "上一张",
@@ -1128,6 +1140,7 @@
       faqQ2: "xattr 명령어는 어떤 역할을 하나요?",
       faqA2:
         "<code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> 명령은 Seek.app의 다운로드 격리 플래그만 제거합니다. Homebrew 5.0+에서 <code>--no-quarantine</code> 옵션이 사라져 최초 1회 실행이 필요합니다.",
+      windowsNote: "Windows용 Seek은 개발 중이며, 아직 다운로드할 수 없습니다.",
       footerNote: "macOS 12+용 네이티브 Soulseek 클라이언트",
       close: "닫기",
       prev: "이전",
@@ -1212,6 +1225,7 @@
       faqQ2: "คำสั่ง xattr ทำหน้าที่อะไร?",
       faqA2:
         "คำสั่ง <code>xattr -dr com.apple.quarantine /Applications/Seek.app</code> จะลบเฉพาะแฟล็ก quarantine จากการดาวน์โหลดออกจาก Seek.app เนื่องจาก Homebrew 5.0+ ตัดแฟล็ก <code>--no-quarantine</code> ออกแล้ว จึงใช้ขั้นตอนนี้แทนเพียงครั้งเดียว",
+      windowsNote: "Seek เวอร์ชันสำหรับ Windows กำลังอยู่ระหว่างการพัฒนา ยังไม่มีให้ดาวน์โหลด",
       footerNote: "ไคลเอนต์ Soulseek แบบเนทีฟสำหรับ macOS 12+",
       close: "ปิด",
       prev: "ก่อนหน้า",

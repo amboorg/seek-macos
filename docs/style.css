@@ -1130,3 +1130,9 @@ kbd {
     transition-duration: 0.01ms !important;
   }
 }
+
+.windows-note {
+  justify-content: center;
+  margin: 14px 2px 4px;
+  text-align: center;
+}
