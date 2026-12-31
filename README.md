@@ -48,7 +48,7 @@ xattr -dr com.apple.quarantine /Applications/Seek.app
 
 ## Windows
 
-A Windows version of Seek is in development. There is no public download yet, and like the macOS app its source code is closed. Releases will be announced on this page.
+[**Seek for Windows**](https://github.com/amboorg/seek-windows/releases/latest) is available as an early beta for Windows 10 and 11 (64-bit). It passes automated checks but has not yet been tried by hand on a real Windows PC. Like the macOS app, its source code is closed. See the [Windows download page](https://github.com/amboorg/seek-windows).
 
 ## Specs
 - **Compatibility:** Universal Binary (**Apple Silicon `arm64` + Intel `x86_64`**) · **macOS 12.0+ Monterey**

@@ -1136,3 +1136,7 @@ kbd {
   margin: 14px 2px 4px;
   text-align: center;
 }
+
+#windows .section-head p + p {
+  margin-top: 14px;
+}
