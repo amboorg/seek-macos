@@ -11,9 +11,9 @@
   const REPO = "amboorg/seek-macos";
   const RELEASE_API = `https://api.github.com/repos/${REPO}/releases/latest`;
   const RELEASE_FALLBACK_URL = `https://github.com/${REPO}/releases/latest`;
-  const FALLBACK_VERSION = "v1.1.11";
-  const FALLBACK_SIZE = "6.1 MB";
-  const FALLBACK_ZIP_NAME = "Seek-1.1.11-universal.zip";
+  const FALLBACK_VERSION = "v1.2.0";
+  const FALLBACK_SIZE = "7.6 MB";
+  const FALLBACK_ZIP_NAME = "Seek-1.2.0-universal.zip";
   const STORAGE_LANG_KEY = "seek_lang";
   const CACHE_RELEASE_KEY = "seek_latest_release_v1";
   const CACHE_TTL_MS = 10 * 60 * 1000;
@@ -74,7 +74,7 @@
       featuresTitle: "Fast, focused, and engineered for audio libraries.",
       featuresLead:
         "Every core feature runs natively on Apple frameworks — no webview bloat, no external runtime dependencies.",
-      f1Pill: "~6.1 MB Universal",
+      f1Pill: "~7.6 MB Universal",
       f1Title: "Native Swift 6 / SwiftUI",
       f1Desc:
         "Compact Universal Binary for Apple Silicon & Intel (macOS 12+ Monterey). Pure SwiftUI, AppKit, AVFoundation, and Accelerate with zero Rosetta or Electron.",
@@ -163,7 +163,7 @@
       featuresTitle: "Быстрый, лёгкий и заточенный под аудиотеку.",
       featuresLead:
         "Все ключевые функции работают напрямую на системных фреймворках Apple — без тяжёлых веб-движков и лишних зависимостей.",
-      f1Pill: "~6.1 MB Universal",
+      f1Pill: "~7.6 MB Universal",
       f1Title: "Нативный Swift 6 / SwiftUI",
       f1Desc:
         "Компактный Universal Binary для Apple Silicon и Intel (macOS 12+ Monterey). Чистый SwiftUI, AppKit, AVFoundation и Accelerate без Electron и Rosetta.",
@@ -252,7 +252,7 @@
       featuresTitle: "Швидкий, легкий і заточений під аудіотеку.",
       featuresLead:
         "Усі ключові функції працюють напряму на системних фреймворках Apple — без важких веб-рушіїв і сторонніх залежностей.",
-      f1Pill: "~6.1 MB Universal",
+      f1Pill: "~7.6 MB Universal",
       f1Title: "Нативний Swift 6 / SwiftUI",
       f1Desc:
         "Компактний Universal Binary для Apple Silicon та Intel (macOS 12+ Monterey). Чистий SwiftUI, AppKit, AVFoundation і Accelerate без Electron і Rosetta.",
@@ -341,7 +341,7 @@
       featuresTitle: "Хуткі, лёгкі і заточаны пад аўдыятэку.",
       featuresLead:
         "Усе ключавыя функцыі працуюць наўпрост на сістэмных фрэймворках Apple — без цяжкіх вэб-рухавікоў і лішніх залежнасцяў.",
-      f1Pill: "~6.1 MB Universal",
+      f1Pill: "~7.6 MB Universal",
       f1Title: "Натыўны Swift 6 / SwiftUI",
       f1Desc:
         "Кампактны Universal Binary для Apple Silicon і Intel (macOS 12+ Monterey). Чысты SwiftUI, AppKit, AVFoundation і Accelerate без Electron і Rosetta.",
@@ -430,7 +430,7 @@
       featuresTitle: "Schnell, fokussiert und für Audiobibliotheken gebaut.",
       featuresLead:
         "Alle Kernfunktionen laufen nativ auf Apple-Frameworks — ohne Webview-Ballast und ohne externe Laufzeitabhängigkeiten.",
-      f1Pill: "~6.1 MB Universal",
+      f1Pill: "~7.6 MB Universal",
       f1Title: "Natives Swift 6 / SwiftUI",
       f1Desc:
         "Kompaktes Universal Binary für Apple Silicon & Intel (macOS 12+ Monterey). Reines SwiftUI, AppKit, AVFoundation und Accelerate ohne Rosetta oder Electron.",
@@ -608,7 +608,7 @@
       featuresTitle: "Rápido, preciso y diseñado para colecciones de audio.",
       featuresLead:
         "Cada función principal corre de forma nativa sobre frameworks de Apple — sin webviews pesados ni dependencias externas.",
-      f1Pill: "~6.1 MB Universal",
+      f1Pill: "~7.6 MB Universal",
       f1Title: "Swift 6 / SwiftUI nativo",
       f1Desc:
         "Binario universal compacto para Apple Silicon e Intel (macOS 12+ Monterey). SwiftUI, AppKit, AVFoundation y Accelerate puros, sin Rosetta ni Electron.",
@@ -697,7 +697,7 @@
       featuresTitle: "Veloce, essenziale e pensato per le librerie audio.",
       featuresLead:
         "Tutte le funzioni principali girano nativamente sui framework Apple — senza webview pesanti né dipendenze esterne.",
-      f1Pill: "~6.1 MB Universal",
+      f1Pill: "~7.6 MB Universal",
       f1Title: "Swift 6 / SwiftUI nativo",
       f1Desc:
         "Universal Binary compatto per Apple Silicon e Intel (macOS 12+ Monterey). Puro SwiftUI, AppKit, AVFoundation e Accelerate senza Rosetta né Electron.",
@@ -786,7 +786,7 @@
       featuresTitle: "Rápido, objetivo e feito para bibliotecas de áudio.",
       featuresLead:
         "Todos os recursos principais rodam nativamente nos frameworks da Apple — sem webviews pesados e sem dependências externas.",
-      f1Pill: "~6.1 MB Universal",
+      f1Pill: "~7.6 MB Universal",
       f1Title: "Swift 6 / SwiftUI nativo",
       f1Desc:
         "Binário Universal compacto para Apple Silicon e Intel (macOS 12+ Monterey). SwiftUI, AppKit, AVFoundation e Accelerate puros, sem Rosetta ou Electron.",
@@ -875,7 +875,7 @@
       featuresTitle: "Szybki, przejrzysty i zaprojektowany pod biblioteki audio.",
       featuresLead:
         "Wszystkie kluczowe funkcje działają natywnie na frameworkach Apple — bez ciężkiego webview i zewnętrznych zależności.",
-      f1Pill: "~6.1 MB Universal",
+      f1Pill: "~7.6 MB Universal",
       f1Title: "Natywny Swift 6 / SwiftUI",
       f1Desc:
         "Kompaktowy Universal Binary dla Apple Silicon i Intel (macOS 12+ Monterey). Czysty SwiftUI, AppKit, AVFoundation i Accelerate bez Rosetty i Electrona.",
@@ -964,7 +964,7 @@
       featuresTitle: "高速・軽量、オーディオライブラリのために設計。",
       featuresLead:
         "すべての主要機能をApple純正フレームワーク上でネイティブ実行。重いWebViewや外部ランタイムは不要です。",
-      f1Pill: "約6.1 MB Universal",
+      f1Pill: "約7.6 MB Universal",
       f1Title: "ネイティブ Swift 6 / SwiftUI",
       f1Desc:
         "Apple Silicon・Intel両対応のコンパクトなUniversal Binary（macOS 12+ Monterey）。SwiftUI、AppKit、AVFoundation、Accelerateのみで動作し、ElectronやRosettaは不要です。",
@@ -1053,7 +1053,7 @@
       featuresTitle: "轻快专注，为音频资料库而生。",
       featuresLead:
         "所有核心功能均原生运行于 Apple 系统框架，无臃肿 WebView，无外部运行时依赖。",
-      f1Pill: "约 6.1 MB 通用版",
+      f1Pill: "约 7.6 MB 通用版",
       f1Title: "原生 Swift 6 / SwiftUI",
       f1Desc:
         "紧凑的 Universal Binary，同时原生支持 Apple Silicon 与 Intel（macOS 12+ Monterey）。纯 SwiftUI、AppKit、AVFoundation 与 Accelerate，无需 Rosetta 或 Electron。",
@@ -1142,7 +1142,7 @@
       featuresTitle: "빠르고 간결하며, 오디오 라이브러리에 최적화되었습니다.",
       featuresLead:
         "모든 핵심 기능이 Apple 기본 프레임워크에서 네이티브로 동작합니다 — 무거운 웹뷰나 외부 런타임 의존성이 없습니다.",
-      f1Pill: "~6.1 MB Universal",
+      f1Pill: "~7.6 MB Universal",
       f1Title: "네이티브 Swift 6 / SwiftUI",
       f1Desc:
         "Apple Silicon과 Intel을 모두 지원하는 초경량 Universal Binary (macOS 12+ Monterey). 순수 SwiftUI, AppKit, AVFoundation, Accelerate 기반으로 Rosetta나 Electron이 필요 없습니다.",
@@ -1231,7 +1231,7 @@
       featuresTitle: "รวดเร็ว เบาเครื่อง และออกแบบเพื่อคลังเพลงคุณภาพสูง",
       featuresLead:
         "ทุกฟีเจอร์หลักทำงานแบบเนทีฟบนเฟรมเวิร์กของ Apple ไม่มี Webview ที่หนักเครื่องและไม่ต้องลงรันไทม์เสริม",
-      f1Pill: "~6.1 MB Universal",
+      f1Pill: "~7.6 MB Universal",
       f1Title: "เนทีฟ Swift 6 / SwiftUI",
       f1Desc:
         "ไฟล์ Universal Binary ขนาดกะทัดรัด รองรับทั้ง Apple Silicon และ Intel (macOS 12+ Monterey) ใช้ SwiftUI, AppKit, AVFoundation และ Accelerate ล้วน ไม่พึ่ง Rosetta หรือ Electron",

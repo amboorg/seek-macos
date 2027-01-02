@@ -1,5 +1,27 @@
 # Changelog — Seek for macOS
 
+## v1.2.0 (Build 14)
+- **Live Audition:** press `Space` on a search result to hear it while it downloads. `↑` / `↓` move between tracks, `←` / `→` seek, `Return` keeps the file without restarting the download. Optional Auto-Keep after 40, 60 or 80 % of listening.
+- **Audio Audit 2.0:** detects a wrong container behind the extension and broken frames (with a timestamp), with a short verdict next to DR14 and True Peak.
+- **Auto-Replace Bad Copy (off by default):** moves an upscaled, broken or suspicious download to the Trash or `_Quarantine/` and tries the next peer, up to two times.
+- **Check Local Files (`⌘O`):** run the audit on files you already have. They are only read.
+- **Smart Fallback modes:** *Switch sooner*, *Balanced*, *Wait longer*, resuming from the received part when the new copy matches.
+- **Search presets:** *Club-Ready*, *Lossless Only*, *Custom*.
+- **Playlist import:** the queue survives a restart; when only another version is found (Live, Remix, Edit and so on), Seek asks which one to take.
+- **Sharing:** a one-time banner suggests sharing your downloads folder.
+- **Fixed:** Seek could report port 0 to the Soulseek server at sign-in, so peers could not connect to you directly.
+
+## v1.1.11 (Build 13)
+- **Hover Freeze in Search:** Search results automatically pause while hovering over the list (with `.contextMenu` tracking protection and smooth 220 ms unfreeze debounce), buffering incoming P2P results behind a static `Paused · +N new` badge and flushing immediately on manual filter/sort changes or tab switches.
+- **Native macOS Shortcuts:** Added `⌘T` (new search tab), `⌘W` (close tab safely without closing the window on the last tab), `⌘F` / `⌘L` (focus search field from any view), `⌘1–9` (switch search tabs), and `⌘⇧R` (repeat active search). Moved `Open Downloads Folder` to `⌘⇧O` and `Navigate` to `⌘⌥1–9`.
+- **Transfers Toolbar Polish:** Always-accessible `Retry All Failed` and `Clear Completed` buttons with smart disabled states synced with the `Transfers` menu.
+- **Code Quality:** Resolved remaining Swift 6 concurrency warnings in `UpdateService` (0 warnings across the project) and expanded unit test coverage.
+
+## v1.1.10 (Build 12)
+- **Near-Zero Idle CPU Under DNet (`ShareIndex` Trigram Index):** Replaced full-scan `StringProtocol.contains` lookups with a precomputed NFC-normalized UTF-8 trigram inverted index.
+- **Glitch-Free `AVPlayer` Playback & Queue Autoplay:** Migrated local track playback in `AudioPlayerService` to `AVPlayer` with continuous queue autoplay across Library and Transfers.
+- **Responsive UI & Large-Search Scrolling:** Improved `MiniPlayerBar`/sidebar layout at minimum height, cached regexes in `StoreSearchLinkBuilder`, removed O(N²) selection scans in search results, and polished Library badges.
+
 ## v1.1.9 (Build 11)
 - **Buy / Support Artist Submenu & Drag-and-Drop:** Added `StoreSearchLinkBuilder` (cleans filenames/tags of extensions, bit-depth/sample-rate, `[CAT]`, track numbers) with **Buy / Support Artist** submenus (Bandcamp, Beatport, Juno Download, Traxsource, Discogs) across Search, Wishlists, Transfers, and Library, plus macOS 12+ `.onDrag` `fileURL` support on completed tracks and converted CDJ AIFF files for dragging into Finder, Rekordbox, or Ableton.
 - **Spectrogram Inspector Mini-Player:** Built-in `AVAudioPlayer` inside `SpectrogramInspectorSheet` with Play/Pause (`Space`), timecode, interactive vertical playhead scrubbing directly across the spectrogram, volume/mute, and immediate handle release on close, track switch, quarantine, or deletion.

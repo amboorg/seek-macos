@@ -39,7 +39,7 @@ brew update && brew upgrade --cask seek
 > Builds are currently ad-hoc signed (not yet Apple Notarized). Homebrew 5.0+ removed the `--no-quarantine` flag, so clearing quarantine with `xattr` is required on first launch (on Homebrew < 5.0 you can run `brew install --cask --no-quarantine amboorg/tap/seek`).
 
 ### Manual ZIP
-1. Download and unzip **`Seek-1.1.11-universal.zip`** from [GitHub Releases](https://github.com/amboorg/seek-macos/releases/latest).
+1. Download and unzip **`Seek-1.2.0-universal.zip`** from [GitHub Releases](https://github.com/amboorg/seek-macos/releases/latest).
 2. Drag **Seek.app** into **`/Applications`**.
 3. Remove the macOS quarantine attribute (required until Apple Notarization is funded):
 ```bash
